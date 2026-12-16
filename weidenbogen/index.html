@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weidenbogen Sozialwerk</title>
+<meta name="claude:search" content="Webseite eines erfundenen Berliner Trägers sozialer Dienstleistungen als Modellunternehmen für den Unterricht: KiTa, Jugend-Wohngruppe, Senioren-WG und mobiler Pflegedienst. Aufbau wie ein Firmenauftritt mit Reitern, Team-Seite, Karriere, Nachhaltigkeitsversprechen, Mitarbeiter-Portal und einem sandfarbenen Arbeitsbereich mit den vier Lernfeldern des Berufsfelds Sozialwesen. Weidengrüne Farben und eine Weidenbaum-Illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and warm: the website of a Berlin social care provider, used as a model company in class (structure after Kickloop)
+   IDEA the Träger's own site: rounded white cards on warm paper, a willow arch sheltering four houses, plain service facts
+   PICTURE hero card with the willow scene large and two small tiles; each offer has its own drawn tile
+   COLOUR willow green #2f5d3a dominant, sand #ecd9a0 support, orange #d9822b accent; portal lavender; lessons sand
+   TYPE Figtree 800 headings + Figtree 400 text
+   LAYOUT lesson bar, header with two tab groups (left public, right portal), view head + pill subnav, cards; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f4,#121814);--ink:light-dark(#1e2a22,#eef3ef);--muted:light-dark(#56635a,#a9b8ad);
+--card:light-dark(#ffffff,#18211b);--line:light-dark(#e3e3da,#2b372e);--soft:light-dark(#f1ede2,#1d2620);
+--pet:light-dark(#2f5d3a,#22432a);--pet2:light-dark(#e6efe3,#18241a);--apr:light-dark(#ecd9a0,#d9c27e);--apr2:light-dark(#f8f1dc,#26231a);
+--cor:light-dark(#b8611a,#f0a052);--logo:light-dark(#2f5d3a,#a9d6b0);--barc:light-dark(#2f5d3a,#7fc28c);
+--c1:#2f5d3a;--c1d:#1f4028;--c1l:#4f8159;--c1h:#3d6c47;--c2:#ecd9a0;--c3:#d9822b;--c3d:#b8611a;--heroink:#e6f0e3;
+--lav:light-dark(#e9e3f1,#2b2536);--lav-ink:light-dark(#4f3f68,#cfc2e4);
+--lern:#ecd9a0;--lern-soft:light-dark(#f8f1dc,#26231a);--lern-ink:light-dark(#6b5714,#ecd9a0);--dark:#1f4028}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[fill="#0f4c5c"]{fill:var(--c1)}[stroke="#0f4c5c"]{stroke:var(--c1)}[stop-color="#0f4c5c"]{stop-color:var(--c1)}
+[fill="#0b3842"]{fill:var(--c1d)}[stroke="#0b3842"]{stroke:var(--c1d)}[stop-color="#2f7180"]{stop-color:var(--c1l)}[fill="#1e6170"]{fill:var(--c1h)}
+[fill="#f6b98a"]{fill:var(--c2)}[stroke="#f6b98a"]{stroke:var(--c2)}[fill="#e4572e"]{fill:var(--c3)}[stroke="#e4572e"]{stroke:var(--c3)}[fill="#c8441f"]{fill:var(--c3d)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,30px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.eyebrow{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.lead{color:var(--muted);font-size:17px;max-width:62ch}
+.note{font-size:14px;color:var(--muted)}
+/* Lernleiste */
+.lernbar{background:var(--lern);color:#2a2410;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px max(3vw,16px);font-size:14px;border-bottom:2px solid #2a2410}
+.lernbar .sp{flex:1}.lernbar b{font-weight:800}
+.lb{background:#1f4028;color:#ecd9a0;border:0;border-radius:99px;padding:7px 14px;font-weight:700;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.lb.w{background:#fff;color:#1f4028;box-shadow:inset 0 0 0 2px #1f4028}
+.only-ab{display:none}body.ab .only-ab{display:inline-flex}body.ab .only-web{display:none}
+body.ab header.top,body.ab .sitefoot{display:none}
+/* Kopf */
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;gap:14px;padding-top:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;color:var(--logo)}
+.logo small{display:block;font-weight:600;font-size:12.5px;color:var(--muted);letter-spacing:0}
+.brandsub{font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:14px}
+nav.tabs{display:flex;gap:16px;justify-content:space-between;align-items:flex-end;padding-top:8px;flex-wrap:wrap}
+.tgroup{display:flex;flex-direction:column}
+.tglabel{font-size:12px;font-weight:700;color:var(--muted);padding:0 10px}
+.tgtabs{display:flex;gap:2px}
+.tgportal{background:var(--lav);border-radius:12px 12px 0 0;padding:4px 4px 0}
+.tgportal .tglabel{color:var(--lav-ink)}
+.tab{display:block;padding:8px 12px 10px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
+.tab small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);line-height:1.1}
+.tab:hover{background:var(--soft)}.tgportal .tab:hover{background:color-mix(in srgb,var(--lav) 70%,#fff)}
+.tab.on{border-bottom-color:var(--cor)}.tgportal .tab.on{border-bottom-color:var(--lav-ink)}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--cor);color:#fff;font-size:12px;padding:0 5px;margin-left:4px;vertical-align:1px}
+.count:empty{display:none}
+@media(max-width:820px){nav.tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.tgroup{flex:none}.brandsub{display:none}}
+main>section{display:none;padding:28px 0 48px}main>section.on{display:block}
+/* Bausteine */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.sec{margin-top:44px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:12px;background:var(--dark);color:#fff;font-weight:700;text-decoration:none;border:0}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.more{font-weight:700;color:var(--cor);text-decoration:none}
+/* Start */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.hero h1{font-size:clamp(34px,4.6vw,54px)}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--apr) 62%)}
+.hart{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hart .big{grid-column:1/-1;border-radius:16px;overflow:hidden;background:var(--c1)}
+.hart .big svg{display:block;width:100%;height:clamp(200px,22vw,280px)}
+.tile{background:var(--soft);border-radius:16px;display:grid;place-items:center;padding:10px}
+.tile svg{width:100%;height:110px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.ocard{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;transition:border-color .2s}
+.ocard:hover{border-color:var(--pet)}
+.ocard .art{background:var(--soft);border-radius:12px;display:grid;place-items:center;padding:10px;margin-bottom:12px}
+.ocard .art svg{width:100%;height:120px}
+.ocard h3{margin:0 4px 4px}.ocard p{margin:0 4px 10px;color:var(--muted);font-size:15px;flex:1}.ocard .more{margin:0 4px 4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font-size:clamp(26px,3vw,32px);line-height:1.1;color:var(--cor)}
+.facts span{font-size:14px;color:var(--muted)}
+.band{background:var(--apr2);border-radius:24px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media(max-width:820px){.band{grid-template-columns:1fr}}
+.svc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.svc li{background:var(--card);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.svc small{grid-column:1/2;color:var(--muted);font-size:13.5px}.svc em{font-style:normal;font-weight:700;white-space:nowrap;font-size:14px;color:var(--cor)}
+.stimmen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.stimmen blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:15.5px}
+.stimmen cite{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:var(--muted)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.news article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column}
+.news time{font-size:13px;font-weight:700;color:var(--muted)}.news h3{margin:6px 0}.news p{color:var(--muted);font-size:15px;flex:1}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.kbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kbox h3{font-size:17px;margin-bottom:6px}.kbox p{margin:0;color:var(--muted);font-size:15px}
+/* Unterseiten */
+.viewhead{margin-bottom:22px}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.subnav a{padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.subnav a.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.ohead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin-bottom:24px}
+.ohead svg{width:100%;max-height:170px}.ohead p{color:var(--muted);margin:0 0 10px}
+@media(max-width:700px){.ohead{grid-template-columns:1fr}.ohead svg{max-height:120px}}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,44px)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
+.kv dt{font-weight:700}.kv dd{margin:0;color:var(--muted)}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:4.2em 1fr;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.sched b{font-size:19px;color:var(--logo);white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.dots,ol.dots{padding-left:1.2em;margin:0 0 1em}.dots li{margin:4px 0}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--apr2);color:var(--cor);white-space:nowrap}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.person .top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ini{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--logo)}
+.person b{display:block;line-height:1.2}.person small{color:var(--muted);font-size:13.5px}
+.person p{margin:0;font-size:15px;color:var(--muted)}
+.versprechen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.versprechen section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;border-top:6px solid var(--c)}
+.versprechen ul{padding-left:1.1em;margin:0}.versprechen li{margin:8px 0;font-size:15.5px}
+.tl{border-left:3px solid var(--apr);margin:0;padding:0 0 0 18px;list-style:none}
+.tl li{margin:0 0 14px;position:relative}.tl li::before{content:"";position:absolute;left:-26px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--cor)}
+.tl b{color:var(--cor)}
+.leit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{color:var(--muted)}
+.jobs .card h3{margin-bottom:6px}.jobs .card p{color:var(--muted);margin:0 0 8px;font-size:15px}.jobs .card p b{color:var(--ink)}
+/* Fuß */
+.sitefoot{border-top:1px solid var(--line);padding:22px 0 10px;margin-top:20px}
+.footrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.footnav{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.footnav a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:700;font-size:14px;background:var(--card);min-height:40px;display:inline-flex;align-items:center}
+.abfoot{background:var(--lern);color:#2a2410;border:2px solid #2a2410;border-radius:99px;padding:8px 16px;font-weight:800;text-decoration:none}
+.wipe{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--ink);min-height:40px}
+.legal{background:#16221a;color:#c9d6cc;font-size:14px;padding:12px max(3vw,16px);text-align:center}
+.legal a{color:#ecd9a0}
+/* Portal */
+.ptop{background:var(--lav);color:var(--lav-ink);border-radius:20px;padding:18px 22px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.ptop h1{margin:0}
+.inbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.ilist{border-right:1px solid var(--line);max-height:640px;overflow:auto}
+.ilist button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 16px;color:inherit;min-height:44px}
+.ilist button.on{background:var(--lav)}
+.ilist button.neu b::after{content:" neu";color:var(--cor);font-size:13px}
+.ilist small{display:block;color:var(--muted);font-size:14px}
+.ilist .tag{float:right;font-size:13px;color:var(--lav-ink)}
+.mail{padding:20px 24px}.mail .meta{font-size:14px;color:var(--muted);margin-bottom:14px}.mail p{white-space:pre-line}
+@media(max-width:760px){.inbox{grid-template-columns:1fr}.ilist{border-right:0;max-height:300px}}
+.shift td{text-align:center;white-space:nowrap}.shift td:first-child,.shift th:first-child{text-align:left}
+.s{display:inline-block;min-width:2.2em;padding:2px 6px;border-radius:6px;font-weight:700;font-size:14px}
+.sF{background:#fde7b0;color:#6a4a00}.sS{background:#cfe6ee;color:#0d4253}.sN{background:#3a3458;color:#eee}.sX{background:transparent;color:var(--muted)}.sU{background:#f6d2c8;color:#7a2a12}
+.bar{height:12px;border-radius:99px;background:var(--pet2);overflow:hidden}.bar i{display:block;height:100%;background:var(--barc)}.bar i.voll{background:var(--cor)}
+.tour{list-style:none;padding:0;margin:0}
+.tour li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tour b.t{font-size:20px;font-variant-numeric:tabular-nums;color:var(--lav-ink)}.tour small{display:block;color:var(--muted)}
+/* Arbeitsbereich (nach Kickloop) */
+body.ab{background:var(--lern-soft)}
+.abwrap{max-width:820px}
+.abpill{display:inline-block;border:2px solid #2a2410;background:var(--lern);color:#2a2410;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:800;margin-bottom:12px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0}
+.how div{background:color-mix(in srgb,var(--lern) 55%,var(--card));border-radius:14px;padding:12px 14px;font-size:14.5px}
+.how b{display:block;font-size:16px}
+.abtn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:99px;border:2px solid #2a2410;background:var(--lern);color:#2a2410;font-weight:800;text-decoration:none}
+.abtn.w{background:var(--card);color:var(--ink);border-color:var(--muted)}
+.lfh{margin:34px 0 4px;font-size:22px}.lfh span{color:var(--lern-ink)}
+.lfsub{color:var(--muted);margin:0 0 12px}
+.tline{list-style:none;margin:0;padding:0;position:relative}
+.tline>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin-bottom:14px;position:relative}
+.tline>li::before{content:"";position:absolute;left:21px;top:44px;bottom:-14px;width:2px;background:var(--line)}
+.tline>li:last-child::before{display:none}
+.tno{width:44px;height:44px;border-radius:50%;background:var(--lern);border:2px solid #2a2410;display:grid;place-items:center;font-weight:800;font-size:14px;color:#2a2410}
+.tcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-decoration:none}
+a.tcard:hover{border-color:var(--lern-ink)}
+.tcard b{display:block;font-size:17px}.tcard span{display:block;color:var(--muted);font-size:14.5px}.tcard em{display:block;font-style:normal;font-weight:700;font-size:14px;margin-top:6px}
+.soon .tno{background:var(--card);border-style:dashed;color:var(--muted)}.soon .tcard{background:transparent;border-style:dashed}.soon .tcard em{color:var(--muted);font-weight:600}
+.stype{display:block;font-size:12.5px;font-weight:800;color:var(--lern-ink);margin-bottom:2px}
+.wo{display:inline-block;font-size:12.5px;font-weight:800;border-radius:99px;padding:2px 10px;margin-bottom:6px;background:var(--apr2);color:var(--cor)}
+.wo.portal{background:var(--lav);color:var(--lav-ink)}
+.ucard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.ucard h3{margin:0 0 4px;font-size:18px}.ucard p{color:var(--muted);font-size:15px;margin:0 0 6px}
+.ucard .meta{font-size:13.5px;font-weight:700;color:var(--muted)}
+.ucard .act{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.done{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);min-height:40px;cursor:pointer}
+.done input{width:20px;height:20px;accent-color:#2f5d3a}
+.finish{background:color-mix(in srgb,var(--lern) 50%,var(--card));border:2px solid #2a2410;border-radius:16px;padding:14px 18px}
+.finish ol{margin:6px 0 0;padding-left:1.2em}
+.prog{font-size:15px;margin-bottom:12px}.prog b{font-weight:800}
+.task{background:color-mix(in srgb,var(--lern) 45%,var(--card));border-left:6px solid var(--lern-ink);border-radius:12px;padding:14px 18px;margin:0 0 16px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px;background:var(--card)}
+.q label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.q input[type=radio]{width:20px;height:20px;accent-color:#2f5d3a}
+.q .fb{font-weight:700;margin-top:6px}.q .fb.ok{color:#2b7149}.q .fb.no{color:var(--cor)}
+dialog{border:0;border-radius:18px;padding:22px;max-width:min(92vw,420px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0 14px;background:var(--bg);color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.car{animation:drive 14s linear infinite}@keyframes drive{from{transform:translateX(-160px)}to{transform:translateX(860px)}}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700}}
+</style>
+</head>
+<body>
+<div class="lernbar" role="note">
+  <a class="lb w" href="../" title="Zur Übersicht aller Modellbetriebe">← Klassenraumkreativ</a>
+  <a class="lb w only-ab" href="#arbeitsbereich">← Arbeitsbereich</a>
+  <span class="only-web"><b>Modellunternehmen für den Unterricht</b></span>
+  <span class="sp"></span>
+  <button class="lb" id="namebtn" type="button">Name eintragen</button>
+  <a class="lb w only-web" href="#arbeitsbereich">Arbeitsbereich ↗</a>
+  <a class="lb w only-ab" href="#start">Zur Webseite ↗</a>
+</div>
+<header class="top"><div class="wrap">
+  <div class="brandrow">
+    <a class="logo" href="#start" aria-label="Weidenbogen Sozialwerk, zur Startseite"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40C6 20 14 8 24 8s18 12 18 32" fill="none" stroke="#0f4c5c" stroke-width="5" stroke-linecap="round"/><path d="M12 40c0-14 5-23 12-23s12 9 12 23" fill="none" stroke="#f6b98a" stroke-width="4" stroke-linecap="round"/><g stroke="#e4572e" stroke-width="2" stroke-linecap="round"><path d="M15 14c-1 5-1 9 0 13"/><path d="M33 14c1 5 1 9 0 13"/><path d="M24 8v8"/></g><circle cx="24" cy="33" r="4" fill="#e4572e"/></svg><span>Weidenbogen<small>Sozialwerk Berlin gGmbH</small></span></a>
+    <span class="brandsub">Soziale Dienste · Berlin-Pankow</span>
+  </div>
+  <nav class="tabs" aria-label="Hauptmenü">
+    <div class="tgroup"><span class="tglabel">Für Sie</span><div class="tgtabs"><a class="tab" href="#start">Start</a><a class="tab" href="#angebote">Angebote</a><a class="tab" href="#ueber-uns">Über uns</a></div></div>
+    <div class="tgroup tgportal"><span class="tglabel">Mitarbeiter-Portal</span><div class="tgtabs">
+      <a class="tab" href="#posteingang">Posteingang<span class="count" id="pcount"></span><small>Empfang</small></a>
+      <a class="tab" href="#dienstplan">Dienstplan<small>Jugendhilfe</small></a>
+      <a class="tab" href="#belegung">Belegung<small>Verwaltung</small></a>
+      <a class="tab" href="#touren">Touren<small>Pflegedienst</small></a>
+    </div></div>
+  </nav>
+</div></header>
+
+<main>
+<!-- START -->
+<section id="v-start" data-v="start"><div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Soziale Dienste · Berlin-Pankow</span>
+      <h1>Gut begleitet. <span class="hl">Ein Leben lang.</span></h1>
+      <p class="lead">Weidenbogen ist ein gemeinnütziger Träger sozialer Dienste in Berlin-Pankow. Wir betreuen Kinder in unserer KiTa, begleiten Jugendliche in einer Wohngruppe, bieten pflegebedürftigen Senior:innen ein Zuhause in einer Wohngemeinschaft und pflegen Menschen mit unserem mobilen Dienst zu Hause.</p>
+      <div class="btns"><a class="btn" href="#angebote">Unsere Angebote</a><a class="btn ghost" href="#kontakt">Beratung anfragen</a></div>
+    </div>
+    <div class="hart">
+      <div class="big"><svg id="scene" viewBox="240 0 720 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Zeichnung: Ein Weidenbaum spannt sich wie ein Bogen über drei Häuser, auf der Straße fährt ein kleines Pflegeauto"></svg></div>
+      <div class="tile"><svg viewBox="0 0 300 160" aria-hidden="true"><circle cx="250" cy="34" r="20" fill="#f6b98a"/><path d="M40 80l60-46 60 46z" fill="#e4572e"/><rect x="52" y="80" width="96" height="70" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><rect x="88" y="110" width="24" height="40" fill="#0f4c5c"/><rect x="62" y="92" width="18" height="16" fill="#cfe6ee"/><rect x="120" y="92" width="18" height="16" fill="#cfe6ee"/><path d="M190 150v-50h50v50" fill="none" stroke="#0f4c5c" stroke-width="4"/><path d="M200 100l28 50" stroke="#f6b98a" stroke-width="6"/></svg></div>
+      <div class="tile"><svg viewBox="0 0 300 160" aria-hidden="true"><rect x="40" y="70" width="170" height="60" rx="14" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><path d="M210 82h30l24 26v22h-54z" fill="#f6b98a" stroke="#0f4c5c" stroke-width="4"/><circle cx="85" cy="134" r="16" fill="#0f4c5c"/><circle cx="225" cy="134" r="16" fill="#0f4c5c"/><path d="M110 88v28M96 102h28" stroke="#e4572e" stroke-width="8" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Unsere Angebote</h2>
+  <p class="lead">Vier Einrichtungen, ein Träger. Klicke auf ein Angebot und sieh dir an, was wir dort machen.</p>
+  <div class="grid4"><a class="ocard" href="#kita"><div class="art"><svg viewBox="0 0 300 160" aria-hidden="true"><circle cx="250" cy="34" r="20" fill="#f6b98a"/><path d="M40 80l60-46 60 46z" fill="#e4572e"/><rect x="52" y="80" width="96" height="70" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><rect x="88" y="110" width="24" height="40" fill="#0f4c5c"/><rect x="62" y="92" width="18" height="16" fill="#cfe6ee"/><rect x="120" y="92" width="18" height="16" fill="#cfe6ee"/><path d="M190 150v-50h50v50" fill="none" stroke="#0f4c5c" stroke-width="4"/><path d="M200 100l28 50" stroke="#f6b98a" stroke-width="6"/></svg></div><h3>KiTa Weidennest</h3><p>Krippe und Kindergarten für 85 Kinder von 1 bis 6 Jahren, mit Naturgarten an der Panke.</p><span class="more">Mehr erfahren →</span></a><a class="ocard" href="#jugend-wg"><div class="art"><svg viewBox="0 0 300 160" aria-hidden="true"><circle cx="150" cy="80" r="64" fill="none" stroke="#0f4c5c" stroke-width="8"/><path d="M150 30l16 50-16 50-16-50z" fill="#e4572e"/><path d="M150 80l16 0-16 50z" fill="#f6b98a"/><circle cx="150" cy="80" r="6" fill="#0f4c5c"/></svg></div><h3>Jugend-WG Kompass</h3><p>Wohngruppe für 8 Jugendliche von 14 bis 18 Jahren, Betreuung rund um die Uhr.</p><span class="more">Mehr erfahren →</span></a><a class="ocard" href="#senioren-wg"><div class="art"><svg viewBox="0 0 300 160" aria-hidden="true"><ellipse cx="220" cy="140" rx="70" ry="14" fill="#cfe6ee"/><path d="M30 90l70-52 70 52z" fill="#0f4c5c"/><rect x="44" y="90" width="112" height="60" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><rect x="60" y="104" width="22" height="18" fill="#f6b98a"/><rect x="118" y="104" width="22" height="18" fill="#f6b98a"/><rect x="90" y="118" width="20" height="32" fill="#e4572e"/><path d="M230 96v30M220 106h20" stroke="#e4572e" stroke-width="6" stroke-linecap="round"/></svg></div><h3>Senioren-WG Am Mühlenteich</h3><p>10 Zimmer für pflegebedürftige Menschen, auch bei Demenz, mit Präsenzkraft Tag und Nacht.</p><span class="more">Mehr erfahren →</span></a><a class="ocard" href="#pflegedienst"><div class="art"><svg viewBox="0 0 300 160" aria-hidden="true"><rect x="40" y="70" width="170" height="60" rx="14" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><path d="M210 82h30l24 26v22h-54z" fill="#f6b98a" stroke="#0f4c5c" stroke-width="4"/><circle cx="85" cy="134" r="16" fill="#0f4c5c"/><circle cx="225" cy="134" r="16" fill="#0f4c5c"/><path d="M110 88v28M96 102h28" stroke="#e4572e" stroke-width="8" stroke-linecap="round"/></svg></div><h3>Weidenbogen mobil</h3><p>Ambulanter Pflegedienst: Pflege und Hilfe zu Hause, sieben Tage die Woche.</p><span class="more">Mehr erfahren →</span></a></div>
+
+  <h2 class="sec">Weidenbogen in Zahlen</h2>
+  <div class="facts">
+    <div><b>85</b><span>Plätze in der KiTa Weidennest</span></div>
+    <div><b>8</b><span>Plätze in der Jugend-WG Kompass</span></div>
+    <div><b>10</b><span>Zimmer in der Senioren-WG</span></div>
+    <div><b>146</b><span>Kund:innen von Weidenbogen mobil</span></div>
+    <div><b>118</b><span>Mitarbeitende, davon 9 Auszubildende</span></div>
+    <div><b>38</b><span>Jahre in Pankow, seit 1988</span></div>
+  </div>
+  <p class="note" style="margin-top:8px">Stand 1. Dezember 2026. Die tagesaktuelle Belegung finden Mitarbeitende im Portal.</p>
+
+  <div class="band sec">
+    <div>
+      <span class="eyebrow">Weidenbogen mobil</span>
+      <h2>Wir pflegen Sie zu Hause.</h2>
+      <p class="lead">Unser Pflegedienst kommt sieben Tage die Woche. Nach einem kostenlosen Beratungsbesuch planen wir gemeinsam, was Sie brauchen. Rechts sehen Sie, wer die Kosten meist übernimmt.</p>
+      <div class="btns"><a class="btn" href="#pflegedienst">Alle Infos zum Pflegedienst</a></div>
+    </div>
+    <ul class="svc">
+      <li><b>Körperbezogene Pflege</b><em>Pflegekasse</em><small>Waschen, Anziehen, Mobilisation, Essen reichen</small></li>
+      <li><b>Behandlungspflege</b><em>Krankenkasse</em><small>Medikamente, Verbände, Insulin nach ärztlicher Verordnung</small></li>
+      <li><b>Hilfen im Haushalt</b><em>Pflegekasse</em><small>Einkaufen, Wäsche, Wohnung sauber halten</small></li>
+      <li><b>Beratungsbesuch</b><em>Pflegekasse</em><small>Pflicht, wenn Sie Pflegegeld bekommen</small></li>
+      <li><b>Verhinderungspflege</b><em>Pflegekasse</em><small>Wenn pflegende Angehörige Urlaub machen oder krank sind</small></li>
+      <li><b>Leistungen ohne Pflegegrad</b><em>selbst bezahlt</em><small>Bis der Antrag bei der Pflegekasse entschieden ist</small></li>
+    </ul>
+  </div>
+
+  <h2 class="sec">Stimmen</h2>
+  <p class="lead">Das schreiben uns Eltern, Angehörige und Jugendliche. Lob freut uns. Kritik hilft uns, besser zu werden.</p>
+  <div class="stimmen">
+    <blockquote>„Die Eingewöhnung in der Igelgruppe war so liebevoll. Unser Sohn geht jeden Morgen gern hin.“<cite>Mutter, KiTa Weidennest</cite></blockquote>
+    <blockquote>„Der Pflegedienst kommt morgens oft eine halbe Stunde später als vereinbart. Das bringt unseren ganzen Tag durcheinander.“<cite>Sohn einer Kundin, Weidenbogen mobil</cite></blockquote>
+    <blockquote>„In der WG muss ich selbst kochen. Am Anfang war das nervig. Jetzt kann ich Lasagne.“<cite>Jugendlicher, 16 Jahre, Kompass-WG</cite></blockquote>
+    <blockquote>„Am Telefon wusste niemand, wer für die Senioren-WG zuständig ist. Ich wurde dreimal weiterverbunden.“<cite>Anruferin, Angehörige</cite></blockquote>
+  </div>
+
+  <h2 class="sec">Neuigkeiten</h2>
+  <div class="news">
+    <article><time>4.12.2026</time><h3>Pflegedienst fährt bald nach Französisch Buchholz</h3><p>Ab Januar erweitern wir das Einsatzgebiet. Dafür suchen wir zwei Pflegefachkräfte.</p><a class="more" href="#karriere">Zu den Stellen →</a></article>
+    <article><time>21.11.2026</time><h3>Lichterfest in der KiTa</h3><p>Die Fuchsgruppe hat Laternen gebaut. Eltern und Großeltern waren zum Umzug an der Panke eingeladen.</p></article>
+    <article><time>2.10.2026</time><h3>Neun neue Auszubildende</h3><p>Pflege, Erziehung und Verwaltung: Unsere Azubis haben ihre erste Woche im Verbund verbracht.</p></article>
+    <article><time>12.9.2026</time><h3>Strom vom eigenen Dach</h3><p>Auf der Geschäftsstelle arbeitet jetzt eine Solaranlage. Die Kompass-WG hat dazu ihre Küche renoviert.</p><a class="more" href="#nachhaltigkeit">Unser Versprechen →</a></article>
+  </div>
+
+  <h2 class="sec">Besuchen Sie uns</h2>
+  <div class="kgrid">
+    <div class="kbox"><h3>Geschäftsstelle</h3><p>Weidenbogen Sozialwerk Berlin gGmbH<br>Weidenbogenweg 41, 13187 Berlin (Pankow)<br><b>Sprechzeiten:</b> Mo bis Do 8 bis 16 Uhr, Fr 8 bis 13 Uhr</p></div>
+    <div class="kbox"><h3>Kontakt</h3><p>Telefon: 030 23125-200<br>E-Mail: info@weidenbogen.example<br>Pflege-Notruf für Kund:innen: 030 23125-299</p></div>
+    <div class="kbox"><h3>Beratung</h3><p>Wir beraten kostenlos zu allen Angeboten und helfen bei Anträgen, zum Beispiel für den Kita-Gutschein oder einen Pflegegrad.</p><div class="btns" style="margin-top:10px"><a class="btn ghost" href="#kontakt">Ansprechpersonen →</a></div></div>
+  </div>
+</div></section>
+
+<!-- ANGEBOTE -->
+<section id="v-angebote" data-v="angebote"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Unsere Angebote</span><h1>Angebote</h1><p class="lead">Vier Einrichtungen, ein Träger. Bei Weidenbogen arbeiten Erziehung, Jugendhilfe und Pflege eng zusammen, mit kurzen Wegen und einer gemeinsamen Verwaltung.</p><nav class="subnav" aria-label="Angebote"><a href="#angebote" class="on">Überblick</a><a href="#kita">KiTa</a><a href="#jugend-wg">Jugend-WG</a><a href="#senioren-wg">Senioren-WG</a><a href="#pflegedienst">Pflegedienst</a></nav></div>
+  <div class="grid4"><a class="ocard" href="#kita"><div class="art"><svg viewBox="0 0 300 160" aria-hidden="true"><circle cx="250" cy="34" r="20" fill="#f6b98a"/><path d="M40 80l60-46 60 46z" fill="#e4572e"/><rect x="52" y="80" width="96" height="70" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><rect x="88" y="110" width="24" height="40" fill="#0f4c5c"/><rect x="62" y="92" width="18" height="16" fill="#cfe6ee"/><rect x="120" y="92" width="18" height="16" fill="#cfe6ee"/><path d="M190 150v-50h50v50" fill="none" stroke="#0f4c5c" stroke-width="4"/><path d="M200 100l28 50" stroke="#f6b98a" stroke-width="6"/></svg></div><h3>KiTa Weidennest</h3><p>Krippe und Kindergarten für 85 Kinder von 1 bis 6 Jahren, mit Naturgarten an der Panke.</p><span class="more">Mehr erfahren →</span></a><a class="ocard" href="#jugend-wg"><div class="art"><svg viewBox="0 0 300 160" aria-hidden="true"><circle cx="150" cy="80" r="64" fill="none" stroke="#0f4c5c" stroke-width="8"/><path d="M150 30l16 50-16 50-16-50z" fill="#e4572e"/><path d="M150 80l16 0-16 50z" fill="#f6b98a"/><circle cx="150" cy="80" r="6" fill="#0f4c5c"/></svg></div><h3>Jugend-WG Kompass</h3><p>Wohngruppe für 8 Jugendliche von 14 bis 18 Jahren, Betreuung rund um die Uhr.</p><span class="more">Mehr erfahren →</span></a><a class="ocard" href="#senioren-wg"><div class="art"><svg viewBox="0 0 300 160" aria-hidden="true"><ellipse cx="220" cy="140" rx="70" ry="14" fill="#cfe6ee"/><path d="M30 90l70-52 70 52z" fill="#0f4c5c"/><rect x="44" y="90" width="112" height="60" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><rect x="60" y="104" width="22" height="18" fill="#f6b98a"/><rect x="118" y="104" width="22" height="18" fill="#f6b98a"/><rect x="90" y="118" width="20" height="32" fill="#e4572e"/><path d="M230 96v30M220 106h20" stroke="#e4572e" stroke-width="6" stroke-linecap="round"/></svg></div><h3>Senioren-WG Am Mühlenteich</h3><p>10 Zimmer für pflegebedürftige Menschen, auch bei Demenz, mit Präsenzkraft Tag und Nacht.</p><span class="more">Mehr erfahren →</span></a><a class="ocard" href="#pflegedienst"><div class="art"><svg viewBox="0 0 300 160" aria-hidden="true"><rect x="40" y="70" width="170" height="60" rx="14" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><path d="M210 82h30l24 26v22h-54z" fill="#f6b98a" stroke="#0f4c5c" stroke-width="4"/><circle cx="85" cy="134" r="16" fill="#0f4c5c"/><circle cx="225" cy="134" r="16" fill="#0f4c5c"/><path d="M110 88v28M96 102h28" stroke="#e4572e" stroke-width="8" stroke-linecap="round"/></svg></div><h3>Weidenbogen mobil</h3><p>Ambulanter Pflegedienst: Pflege und Hilfe zu Hause, sieben Tage die Woche.</p><span class="more">Mehr erfahren →</span></a></div>
+</div></section>
+<section id="v-kita" data-v="kita"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Unsere Angebote</span><h1>KiTa Weidennest</h1><nav class="subnav" aria-label="Angebote"><a href="#angebote">Überblick</a><a href="#kita" class="on">KiTa</a><a href="#jugend-wg">Jugend-WG</a><a href="#senioren-wg">Senioren-WG</a><a href="#pflegedienst">Pflegedienst</a></nav></div>
+  <div class="ohead"><div><p>85 Kinder von einem Jahr bis zum Schuleintritt, in zwei Krippen- und drei Elementargruppen. Unser großer Garten liegt direkt an der Panke.</p><span class="pill">Am Pankebogen 14, 13187 Berlin</span></div><svg viewBox="0 0 300 160" aria-hidden="true"><circle cx="250" cy="34" r="20" fill="#f6b98a"/><path d="M40 80l60-46 60 46z" fill="#e4572e"/><rect x="52" y="80" width="96" height="70" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><rect x="88" y="110" width="24" height="40" fill="#0f4c5c"/><rect x="62" y="92" width="18" height="16" fill="#cfe6ee"/><rect x="120" y="92" width="18" height="16" fill="#cfe6ee"/><path d="M190 150v-50h50v50" fill="none" stroke="#0f4c5c" stroke-width="4"/><path d="M200 100l28 50" stroke="#f6b98a" stroke-width="6"/></svg></div>
+  
+  <div class="two">
+    <div>
+      <h2>So arbeiten wir</h2>
+      <p>Wir arbeiten nach dem situationsorientierten Ansatz: Themen entstehen aus dem, was die Kinder gerade beschäftigt. Alltagsintegrierte Sprachbildung, viel Bewegung draußen und eine sanfte Eingewöhnung nach dem Berliner Modell sind uns wichtig.</p>
+      <h3>Gruppen</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Gruppe</th><th>Alter</th><th class="n">Plätze</th><th>Fachkräfte</th></tr></thead><tbody id="kitagroups"></tbody></table></div>
+      <p class="note" style="margin-top:8px">Öffnungszeiten: Montag bis Freitag 7:00 bis 17:00 Uhr. Schließzeiten: drei Wochen im Sommer, zwischen Weihnachten und Neujahr sowie an zwei Konzeptionstagen.</p>
+      <h3>Platz anmelden</h3>
+      <ul class="dots"><li>Kita-Gutschein beim Jugendamt des Wohnbezirks beantragen, am besten sechs bis neun Monate vor dem gewünschten Start</li><li>Freie Plätze zeigt der Kita-Navigator des Landes Berlin, oder Sie fragen direkt bei der Leitung</li><li>Aufnahmegespräch und Besichtigung nach Terminvereinbarung, dann Betreuungsvertrag</li><li>Die Betreuung ist in Berlin beitragsfrei. Eltern zahlen nur den Verpflegungsanteil von 23 € im Monat und ggf. Zusatzleistungen.</li></ul>
+    </div>
+    <div>
+      <h2>Ein Tag im Weidennest</h2>
+      <ol class="sched">
+        <li><b>7:00</b><span>Frühdienst und Ankommen in der Fuchsgruppe</span></li>
+        <li><b>8:30</b><span>Gemeinsames Frühstück in den Gruppen</span></li>
+        <li><b>9:15</b><span>Morgenkreis, danach Projekte, Atelier oder Bewegungsraum</span></li>
+        <li><b>10:30</b><span>Garten oder Ausflug an die Panke</span></li>
+        <li><b>11:30</b><span>Mittagessen, Krippe ab 11:00 Uhr</span></li>
+        <li><b>12:15</b><span>Schlafen in der Krippe, Ruhezeit im Elementarbereich</span></li>
+        <li><b>14:30</b><span>Snack und freies Spiel</span></li>
+        <li><b>15:30</b><span>Abholzeit, Gespräche mit Eltern</span></li>
+        <li><b>17:00</b><span>Die KiTa schließt</span></li>
+      </ol>
+      <h3 style="margin-top:20px">Speiseplan KW 51</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Mittagessen</th><th>Nachmittag</th></tr></thead><tbody>
+        <tr><td data-l="Tag">Mo</td><td data-l="Mittagessen">Vollkornnudeln mit Tomaten-Gemüse-Soße</td><td data-l="Nachmittag">Apfelschnitze, Reiswaffeln</td></tr>
+        <tr><td data-l="Tag">Di</td><td data-l="Mittagessen">Kartoffeln, Rührei, Spinat</td><td data-l="Nachmittag">Vollkornbrot mit Frischkäse, Gurke</td></tr>
+        <tr><td data-l="Tag">Mi</td><td data-l="Mittagessen">Linsen-Dal mit Reis (vegan)</td><td data-l="Nachmittag">Bananen-Joghurt</td></tr>
+        <tr><td data-l="Tag">Do</td><td data-l="Mittagessen">Hähnchen-Gemüse-Pfanne, Bulgur</td><td data-l="Nachmittag">Möhren- und Paprikasticks mit Dip</td></tr>
+        <tr><td data-l="Tag">Fr</td><td data-l="Mittagessen">Fischstäbchen aus dem Ofen, Kartoffelpüree, Erbsen</td><td data-l="Nachmittag">Weihnachtsplätzchen aus der Backgruppe</td></tr>
+      </tbody></table></div>
+      <p class="note">Getränke: Wasser und ungesüßter Tee. Allergien und religiöse Speisevorschriften berücksichtigen wir nach Absprache.</p>
+      <h3 style="margin-top:20px">Ansprechpartnerin</h3>
+      <p>Marlene Ostrowski, Leitung<br>Telefon 030 23125-210<br>kita@weidenbogen.example</p>
+    </div>
+  </div>
+</div></section><section id="v-jugend-wg" data-v="jugend-wg"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Unsere Angebote</span><h1>Jugend-WG Kompass</h1><nav class="subnav" aria-label="Angebote"><a href="#angebote">Überblick</a><a href="#kita">KiTa</a><a href="#jugend-wg" class="on">Jugend-WG</a><a href="#senioren-wg">Senioren-WG</a><a href="#pflegedienst">Pflegedienst</a></nav></div>
+  <div class="ohead"><div><p>Eine Wohngruppe für acht Jugendliche von 14 bis 18 Jahren, die vorübergehend oder auf Dauer nicht bei ihrer Familie leben können. Junge Volljährige begleiten wir bis 21.</p><span class="pill">Schöpfwerkstraße 3, 13089 Berlin</span></div><svg viewBox="0 0 300 160" aria-hidden="true"><circle cx="150" cy="80" r="64" fill="none" stroke="#0f4c5c" stroke-width="8"/><path d="M150 30l16 50-16 50-16-50z" fill="#e4572e"/><path d="M150 80l16 0-16 50z" fill="#f6b98a"/><circle cx="150" cy="80" r="6" fill="#0f4c5c"/></svg></div>
+  
+  <div class="two">
+    <div>
+      <h2>Ein Zuhause auf Zeit</h2>
+      <p>Die WG ist eine Hilfe zur Erziehung nach § 34 SGB VIII (Heimerziehung, sonstige betreute Wohnform), für junge Volljährige nach § 41 SGB VIII. Jede und jeder hat ein eigenes Zimmer. Küche, Wohnzimmer und Garten teilen sich alle.</p>
+      <p>Ein Team aus sechs pädagogischen Fachkräften ist rund um die Uhr da: im Früh- und Spätdienst, nachts mit Bereitschaft. Jeder junge Mensch hat eine Bezugsbetreuerin oder einen Bezugsbetreuer.</p>
+      <h3>Was wir gemeinsam üben</h3>
+      <ul class="dots"><li>Schule, Ausbildung oder Praktikum regelmäßig besuchen</li><li>Einkaufen, Kochen, Wäsche und Taschengeld einteilen</li><li>Termine bei Ämtern und Ärzt:innen selbst wahrnehmen</li><li>Kontakt zur Familie gestalten, wo es gut tut</li><li>Den Auszug in die erste eigene Wohnung vorbereiten</li></ul>
+      <h3>Aufnahme</h3>
+      <p>Die Aufnahme beginnt immer mit einer Anfrage des Jugendamts. Danach folgen ein Kennenlerngespräch, ein Probewohnen und das Hilfeplangespräch mit allen Beteiligten.</p>
+    </div>
+    <div>
+      <h2>Die Woche in der Kompass-WG</h2>
+      <ol class="sched">
+        <li><b>Mo</b><span>WG-Abend: Wochenplan, Küchendienst, Anliegen</span></li>
+        <li><b>Di</b><span>Lernzeit mit Ehrenamtlichen</span></li>
+        <li><b>Mi</b><span>Einkauf mit Haushaltsgeld, je zwei Jugendliche</span></li>
+        <li><b>Do</b><span>Einzelgespräche mit der Bezugsbetreuung</span></li>
+        <li><b>Fr</b><span>Gemeinsames Kochen</span></li>
+        <li><b>Sa</b><span>Freizeit, Sportverein, Ausflüge</span></li>
+        <li><b>So</b><span>Familienkontakte nach Absprache, Brunch</span></li>
+      </ol>
+      <h3 style="margin-top:20px">Ansprechpartner</h3>
+      <p>Jonas Brehmer, Teamleitung<br>Telefon 030 23125-230<br>kompass@weidenbogen.example</p>
+    </div>
+  </div>
+</div></section><section id="v-senioren-wg" data-v="senioren-wg"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Unsere Angebote</span><h1>Senioren-WG Am Mühlenteich</h1><nav class="subnav" aria-label="Angebote"><a href="#angebote">Überblick</a><a href="#kita">KiTa</a><a href="#jugend-wg">Jugend-WG</a><a href="#senioren-wg" class="on">Senioren-WG</a><a href="#pflegedienst">Pflegedienst</a></nav></div>
+  <div class="ohead"><div><p>Zehn pflegebedürftige Menschen leben hier zusammen wie in einer großen Familienwohnung, mit eigenem Zimmer, gemeinsamer Küche und Betreuung rund um die Uhr.</p><span class="pill">Mühlenteichweg 22, 13088 Berlin</span></div><svg viewBox="0 0 300 160" aria-hidden="true"><ellipse cx="220" cy="140" rx="70" ry="14" fill="#cfe6ee"/><path d="M30 90l70-52 70 52z" fill="#0f4c5c"/><rect x="44" y="90" width="112" height="60" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><rect x="60" y="104" width="22" height="18" fill="#f6b98a"/><rect x="118" y="104" width="22" height="18" fill="#f6b98a"/><rect x="90" y="118" width="20" height="32" fill="#e4572e"/><path d="M230 96v30M220 106h20" stroke="#e4572e" stroke-width="6" stroke-linecap="round"/></svg></div>
+  
+  <div class="two">
+    <div>
+      <h2>Selbstbestimmt wohnen, gut versorgt</h2>
+      <p>Die WG ist eine ambulant betreute Wohngemeinschaft. Die Bewohner:innen sind Mieter:innen und entscheiden gemeinsam im Bewohnergremium, oft vertreten durch Angehörige oder rechtliche Betreuer:innen. Den Pflegedienst wählt jede Person frei; zurzeit werden alle zehn von Weidenbogen mobil versorgt.</p>
+      <p>Eine Präsenzkraft ist rund um die Uhr in der Wohnung. Sie kocht mit den Bewohner:innen, organisiert den Alltag und ist nachts ansprechbar. Für die Pflege kommen die Fachkräfte des Pflegedienstes nach Plan.</p>
+      <h3>Für wen?</h3>
+      <ul class="dots"><li>Menschen ab Pflegegrad 2, viele mit Demenz</li><li>die nicht mehr allein wohnen können oder wollen</li><li>die lieber in einer kleinen Gemeinschaft leben als in einem großen Heim</li></ul>
+      <h3>Angebote in der Woche</h3>
+      <ol class="sched">
+        <li><b>Mo</b><span>Sitzgymnastik mit Musik, 10:30 Uhr</span></li>
+        <li><b>Di</b><span>Gemeinsam kochen: Bewohner:innen schälen, rühren, probieren</span></li>
+        <li><b>Mi</b><span>Besuch der Bibergruppe aus der KiTa Weidennest, Singen und Vorlesen</span></li>
+        <li><b>Do</b><span>Gedächtnistraining mit Fotos und Gegenständen von früher</span></li>
+        <li><b>Fr</b><span>Backen für das Wochenende, danach Spaziergang am Teich</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Was kostet ein Platz?</h2>
+      <p class="note">Beispielrechnung für ein Zimmer mit 18 m², Stand 2026, gerundet</p>
+      <div class="scroll"><table><thead><tr><th>Posten</th><th>Wer zahlt?</th><th class="n">pro Monat</th></tr></thead><tbody>
+        <tr><td>Miete und Nebenkosten</td><td>Bewohner:in</td><td class="n">640 €</td></tr>
+        <tr><td>Haushaltsgeld (Lebensmittel, Verbrauch)</td><td>Bewohner:in</td><td class="n">290 €</td></tr>
+        <tr><td>Präsenzkraft, anteilig</td><td>Bewohner:in, Wohngruppenzuschlag der Pflegekasse (§ 38a SGB XI)</td><td class="n">780 €</td></tr>
+        <tr><td>Pflege durch den Pflegedienst</td><td>Pflegekasse (Sachleistung), Rest Bewohner:in</td><td class="n">nach Pflegegrad</td></tr>
+      </tbody></table></div>
+      <p class="note">Reichen Rente und Vermögen nicht, kann Hilfe zur Pflege beim Sozialamt des Bezirks beantragt werden. Wir beraten Sie gern.</p>
+      <h3>Ansprechpartnerin</h3>
+      <p>Heike Dombrowski, Koordination<br>Telefon 030 23125-240<br>muehlenteich@weidenbogen.example</p>
+    </div>
+  </div>
+</div></section><section id="v-pflegedienst" data-v="pflegedienst"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Unsere Angebote</span><h1>Weidenbogen mobil</h1><nav class="subnav" aria-label="Angebote"><a href="#angebote">Überblick</a><a href="#kita">KiTa</a><a href="#jugend-wg">Jugend-WG</a><a href="#senioren-wg">Senioren-WG</a><a href="#pflegedienst" class="on">Pflegedienst</a></nav></div>
+  <div class="ohead"><div><p>Unser ambulanter Pflegedienst kommt zu Ihnen nach Hause, sieben Tage die Woche von 6:30 bis 21:30 Uhr. Nachts ist eine Pflegefachkraft in Rufbereitschaft.</p><span class="pill">Weidenbogenweg 41, 13187 Berlin</span></div><svg viewBox="0 0 300 160" aria-hidden="true"><rect x="40" y="70" width="170" height="60" rx="14" fill="#fff" stroke="#0f4c5c" stroke-width="4"/><path d="M210 82h30l24 26v22h-54z" fill="#f6b98a" stroke="#0f4c5c" stroke-width="4"/><circle cx="85" cy="134" r="16" fill="#0f4c5c"/><circle cx="225" cy="134" r="16" fill="#0f4c5c"/><path d="M110 88v28M96 102h28" stroke="#e4572e" stroke-width="8" stroke-linecap="round"/></svg></div>
+  
+  <div class="two">
+    <div>
+      <h2>Leistungen</h2>
+      <div class="scroll"><table class="stack"><thead><tr><th>Leistung</th><th>Beispiele</th><th>Grundlage</th></tr></thead><tbody>
+        <tr><td>Körperbezogene Pflege</td><td>Waschen, Anziehen, Mobilisation, Essen reichen</td><td>Pflegesachleistung, § 36 SGB XI</td></tr>
+        <tr><td>Behandlungspflege</td><td>Medikamente, Insulin, Verbandwechsel, Kompressionsstrümpfe</td><td>Häusliche Krankenpflege nach ärztlicher Verordnung, § 37 SGB V</td></tr>
+        <tr><td>Hilfen im Haushalt</td><td>Einkaufen, Wäsche, Reinigung der Wohnung</td><td>Pflegesachleistung oder Entlastungsbetrag, § 45b SGB XI</td></tr>
+        <tr><td>Beratungsbesuch</td><td>Pflicht für Pflegegeld-Bezieher:innen</td><td>§ 37 Abs. 3 SGB XI</td></tr>
+        <tr><td>Verhinderungspflege</td><td>Wenn pflegende Angehörige Urlaub machen oder krank sind</td><td>§ 39 SGB XI</td></tr>
+      </tbody></table></div>
+      <h3 style="margin-top:18px">So beginnt die Pflege</h3>
+      <ol class="dots"><li>Sie rufen an oder schreiben uns.</li><li>Unsere Pflegedienstleitung besucht Sie zu Hause und berät kostenlos.</li><li>Wir erstellen einen Kostenvoranschlag und schließen einen Pflegevertrag.</li><li>Die Pflegeplanung legt fest, wer wann kommt und was zu tun ist.</li></ol>
+    </div>
+    <div>
+      <h2>Die fünf Pflegegrade</h2>
+      <p>Die Pflegekasse stellt nach einer Begutachtung fest, wie selbstständig ein Mensch noch ist.</p>
+      <ol class="sched">
+        <li><b>PG 1</b><span>geringe Beeinträchtigung der Selbstständigkeit</span></li>
+        <li><b>PG 2</b><span>erhebliche Beeinträchtigung</span></li>
+        <li><b>PG 3</b><span>schwere Beeinträchtigung</span></li>
+        <li><b>PG 4</b><span>schwerste Beeinträchtigung</span></li>
+        <li><b>PG 5</b><span>schwerste Beeinträchtigung mit besonderen Anforderungen an die Versorgung</span></li>
+      </ol>
+      <h3 style="margin-top:18px">Einsatzgebiet</h3>
+      <p>Pankow, Niederschönhausen, Heinersdorf, Weißensee, Blankenburg und ab Januar 2027 Französisch Buchholz.</p>
+      <h3>Ansprechpartnerin</h3>
+      <p>Sevgi Arslan, Pflegedienstleitung<br>Telefon 030 23125-250<br>mobil@weidenbogen.example</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- UEBER UNS -->
+<section id="v-ueber-uns" data-v="ueber-uns"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Weidenbogen von innen</span><h1>Über uns</h1><p class="lead">Hier lernst du die Menschen bei Weidenbogen kennen. Unter „Karriere“ findest du unsere Ausbildungs- und Praktikumsplätze, unter „Nachhaltigkeit“ unser Versprechen.</p><nav class="subnav" aria-label="Über uns"><a href="#ueber-uns" class="on">Unser Team</a><a href="#karriere">Karriere</a><a href="#nachhaltigkeit">Nachhaltigkeit</a><a href="#leitbild">Leitbild und Geschichte</a></nav></div>
+  <h2>Unser Team</h2>
+  <p class="lead">118 Menschen arbeiten bei Weidenbogen. 16 von ihnen erzählen hier, was sie tun. Wer berichtet an wen? Das brauchst du für das Organigramm.</p>
+  <div class="team"><div class="person"><div class="top"><span class="ini">LS</span><span><b>Lea Sommer</b><small>Auszubildende Kauffrau im Gesundheitswesen</small></span></div><p>„Ich bin im 1. Ausbildungsjahr und arbeite am Empfang und im Posteingang. Ausgebildet werde ich im Team von Tobias Kern.“</p></div><div class="person"><div class="top"><span class="ini">LW</span><span><b>Lukas Wendt</b><small>Pflegefachkraft, Weidenbogen mobil</small></span></div><p>„Ich fahre Touren in Pankow und Heinersdorf. Sevgi Arslan ist meine Chefin.“</p></div><div class="person"><div class="top"><span class="ini">AB</span><span><b>Dr. Annika Behrendsen</b><small>Geschäftsführerin</small></span></div><p>„Ich leite Weidenbogen seit 2015. Die Leitungen unserer vier Bereiche berichten direkt an mich. Für den Datenschutz haben wir ein externes Büro beauftragt.“</p></div><div class="person"><div class="top"><span class="ini">JB</span><span><b>Jonas Brehmer</b><small>Teamleiter Jugend-WG Kompass</small></span></div><p>„Ich leite die Wohngruppe und das Team aus sechs Fachkräften. Ich berichte an Annika Behrendsen.“</p></div><div class="person"><div class="top"><span class="ini">YP</span><span><b>Yasemin Polat</b><small>Abrechnung</small></span></div><p>„Ich rechne unsere Leistungen mit Pflegekassen, Krankenkassen und Jugendämtern ab. Mein Chef ist Tobias Kern.“</p></div><div class="person"><div class="top"><span class="ini">PN</span><span><b>Petra Neumann</b><small>Pflegehelferin und Betriebsratsvorsitzende</small></span></div><p>„Ich arbeite im Pflegedienst. Für die Arbeit im Betriebsrat bin ich ein paar Stunden im Monat freigestellt. Im Betriebsrat bin ich niemandem unterstellt.“</p></div><div class="person"><div class="top"><span class="ini">FA</span><span><b>Fatih Aydın</b><small>Erzieher, Fuchsgruppe</small></span></div><p>„Ich arbeite mit Kindern von 3 bis 6 Jahren. Meine Chefin ist Marlene Ostrowski.“</p></div><div class="person"><div class="top"><span class="ini">MI</span><span><b>Malte Iversen</b><small>Qualitätsmanagement</small></span></div><p>„Ich prüfe, ob wir unsere Standards einhalten, und bereite Prüfungen durch den Medizinischen Dienst vor. Ich habe kein eigenes Team und arbeite der Geschäftsführung direkt zu.“</p></div><div class="person"><div class="top"><span class="ini">HD</span><span><b>Heike Dombrowski</b><small>Koordination Senioren-WG</small></span></div><p>„Ich koordiniere den Alltag in der WG Am Mühlenteich und plane die Präsenzkräfte. Ich gehöre zum Bereich von Sevgi Arslan.“</p></div><div class="person"><div class="top"><span class="ini">MO</span><span><b>Marlene Ostrowski</b><small>Leiterin KiTa Weidennest</small></span></div><p>„Ich leite unsere KiTa mit 14 pädagogischen Fachkräften. Ich berichte direkt an die Geschäftsführerin.“</p></div><div class="person"><div class="top"><span class="ini">CW</span><span><b>Clara Wiegand</b><small>Sozialpädagogin, Jugend-WG</small></span></div><p>„Ich bin Bezugsbetreuerin von zwei Jugendlichen und arbeite im Schichtdienst. Jonas plant unsere Dienste.“</p></div><div class="person"><div class="top"><span class="ini">FL</span><span><b>Frank Lindner</b><small>Personal und Empfang</small></span></div><p>„Ich nehme Anrufe an, sortiere die Post und pflege die Personalakten. Ich arbeite in der Verwaltung.“</p></div><div class="person"><div class="top"><span class="ini">SA</span><span><b>Sevgi Arslan</b><small>Leiterin Pflege</small></span></div><p>„Ich leite den Bereich Pflege. Dazu gehören unser Pflegedienst und die Senioren-WG. Ich bin auch die Pflegedienstleitung und berichte an die Geschäftsführung.“</p></div><div class="person"><div class="top"><span class="ini">NB</span><span><b>Nele Brandt</b><small>Erzieherin in Ausbildung (PiA)</small></span></div><p>„Ich bin zwei Tage in der Woche in der Krippe und drei Tage in der Fachschule. In der KiTa leitet mich Marlene an.“</p></div><div class="person"><div class="top"><span class="ini">TK</span><span><b>Tobias Kern</b><small>Leiter Verwaltung</small></span></div><p>„Personal, Finanzen, Abrechnung und der Empfang gehören zu meinem Bereich. Ich berichte an Frau Dr. Behrendsen.“</p></div><div class="person"><div class="top"><span class="ini">OW</span><span><b>Olga Wiebe</b><small>Präsenzkraft, Senioren-WG</small></span></div><p>„Ich koche mit den Bewohnerinnen und Bewohnern und bin im Nachtdienst ansprechbar. Heike Dombrowski plant meine Dienste.“</p></div></div>
+</div></section>
+
+<section id="v-karriere" data-v="karriere"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Weidenbogen von innen</span><h1>Karriere</h1><p class="lead">Wir bilden in Pflege, Erziehung und Verwaltung aus und bieten Praktika und Freiwilligendienste. Tarifliche Bezahlung, 30 Tage Urlaub und ein Dienstrad gehören dazu.</p><nav class="subnav" aria-label="Über uns"><a href="#ueber-uns">Unser Team</a><a href="#karriere" class="on">Karriere</a><a href="#nachhaltigkeit">Nachhaltigkeit</a><a href="#leitbild">Leitbild und Geschichte</a></nav></div>
+  <p class="note">Die Stellen dienen dem Unterricht. Es gibt kein Bewerbungsformular.</p>
+  <div class="grid3 jobs" id="jobs"></div>
+</div></section>
+
+<section id="v-nachhaltigkeit" data-v="nachhaltigkeit"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Weidenbogen von innen</span><h1>Unser Nachhaltigkeitsversprechen</h1><p class="lead">Gut begleitet, ein Leben lang. Das gilt für die Menschen, die wir betreuen, und für die Welt, in der sie leben. Nachhaltig handeln heißt für uns: an morgen denken, beim Geld, bei unseren Häusern und bei den Menschen. Daran kannst du uns messen.</p><nav class="subnav" aria-label="Über uns"><a href="#ueber-uns">Unser Team</a><a href="#karriere">Karriere</a><a href="#nachhaltigkeit" class="on">Nachhaltigkeit</a><a href="#leitbild">Leitbild und Geschichte</a></nav></div>
+  <div class="versprechen">
+    <section style="--c:var(--c1)"><span class="eyebrow">Ökonomisch</span><h3>Wir wirtschaften gemeinnützig</h3><ul>
+      <li>Als gGmbH machen wir keinen Gewinn für Eigentümer. Jeder Überschuss fließt zurück in unsere Einrichtungen.</li>
+      <li>Wir pflegen unsere Häuser vorausschauend: Ein Instandhaltungsplan legt fest, was in den nächsten zehn Jahren repariert oder erneuert wird.</li>
+      <li>Beim Einkauf vergleichen wir nicht nur Preise, sondern auch Qualität, Lieferzeit und regionale Herkunft.</li>
+      <li>Einmal im Jahr veröffentlichen wir einen Bericht über Einnahmen, Ausgaben und Spenden.</li></ul></section>
+    <section style="--c:var(--c3)"><span class="eyebrow">Ökologisch</span><h3>Wir schonen Klima und Kiez</h3><ul>
+      <li>Auf dem Dach der Geschäftsstelle erzeugt eine Solaranlage Strom für Büro, Pflegedienst und E-Autos. Den Rest beziehen wir als Ökostrom.</li>
+      <li>Die KiTa heizt seit 2025 mit einer Wärmepumpe. Regenwasser aus der Zisterne gießt den Garten.</li>
+      <li>Sechs von neun Autos von Weidenbogen mobil fahren elektrisch. Kurze Wege im Kiez fahren wir mit Dienstfahrrädern.</li>
+      <li>Unsere Küchen kochen saisonal, regional und an drei Tagen pro Woche vegetarisch. Reste planen wir mit ein, statt sie wegzuwerfen.</li>
+      <li>Wir trennen Müll in allen Häusern. Einwegmaterial nutzen wir nur dort, wo Hygieneregeln es verlangen.</li></ul></section>
+    <section style="--c:var(--c2)"><span class="eyebrow">Sozial</span><h3>Wir achten auf Menschen</h3><ul>
+      <li>Wir zahlen nach Tarif. Für gleiche Arbeit gibt es den gleichen Lohn, unabhängig vom Geschlecht. Das prüfen wir jedes Jahr.</li>
+      <li>Wir bilden aus und bieten Praktika, auch in der Berufsvorbereitung (IBA), immer mit einer festen Anleitung.</li>
+      <li>Dienstpläne stehen vier Wochen im Voraus fest. Rückenschule, Hebehilfen und Supervision schützen die Gesundheit unserer Mitarbeitenden.</li>
+      <li>Alle Häuser sind barrierefrei. Im Erdgeschoss der Geschäftsstelle treffen sich Jung und Alt im Begegnungscafé.</li></ul></section>
+  </div>
+</div></section>
+
+<section id="v-leitbild" data-v="leitbild"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Weidenbogen von innen</span><h1>Leitbild und Geschichte</h1><p class="lead">Weidenbogen Sozialwerk Berlin gGmbH ist eine gemeinnützige GmbH. Alleinige Gesellschafterin ist der Verein Weidenbogen e.V., in dem sich rund 400 Mitglieder aus Pankow und Weißensee engagieren.</p><nav class="subnav" aria-label="Über uns"><a href="#ueber-uns">Unser Team</a><a href="#karriere">Karriere</a><a href="#nachhaltigkeit">Nachhaltigkeit</a><a href="#leitbild" class="on">Leitbild und Geschichte</a></nav></div>
+  <div class="two">
+    <div><h2>Unser Leitbild</h2><div class="leit">
+      <div class="kbox"><h3>Würde</h3><p>Jeder Mensch wird mit Respekt behandelt, egal wie alt, wie krank oder woher.</p></div>
+      <div class="kbox"><h3>Selbstbestimmung</h3><p>Wir fragen, bevor wir handeln, und unterstützen dort, wo es gewünscht ist.</p></div>
+      <div class="kbox"><h3>Verlässlichkeit</h3><p>Wir halten Absprachen ein und sind erreichbar, wenn es darauf ankommt.</p></div>
+      <div class="kbox"><h3>Zusammenhalt</h3><p>Jung und Alt begegnen sich, unsere Bereiche helfen einander.</p></div>
+    </div></div>
+    <div><h2>Geschichte</h2><ol class="tl">
+      <li><b>1988</b> Eltern in Pankow gründen den Verein Weidenbogen e.V. und eröffnen eine Kindergruppe.</li>
+      <li><b>1996</b> Umzug an den Pankebogen, die KiTa Weidennest entsteht.</li>
+      <li><b>2005</b> Die Jugend-WG Kompass nimmt die ersten Jugendlichen auf.</li>
+      <li><b>2012</b> Gründung der gGmbH als Träger aller Einrichtungen. Der Verein kauft das Haus am Weidenbogenweg.</li>
+      <li><b>2016</b> Start des Pflegedienstes Weidenbogen mobil.</li>
+      <li><b>2021</b> Eröffnung der Senioren-WG Am Mühlenteich.</li>
+      <li><b>2026</b> Solaranlage auf der Geschäftsstelle, Begegnungscafé im Erdgeschoss.</li>
+    </ol></div>
+  </div>
+</div></section>
+
+<!-- SERVICE -->
+<section id="v-kontakt" data-v="kontakt"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Service</span><h1>Kontakt</h1><p class="lead">Sie haben eine Frage zu einem Platz, zur Pflege oder zu einer Rechnung? Kommen Sie vorbei, rufen Sie an oder schreiben Sie uns.</p></div>
+  <div class="kgrid">
+    <div class="kbox"><h3>Geschäftsstelle</h3><p>Weidenbogen Sozialwerk Berlin gGmbH<br>Weidenbogenweg 41, 13187 Berlin<br><b>Sprechzeiten:</b> Mo bis Do 8 bis 16 Uhr<br>Fr 8 bis 13 Uhr</p></div>
+    <div class="kbox"><h3>Telefon und E-Mail</h3><p>Telefon: 030 23125-200<br>E-Mail: info@weidenbogen.example<br>Pflege-Notruf: 030 23125-299, rund um die Uhr für Kund:innen von Weidenbogen mobil</p></div>
+  </div>
+  <h2 class="sec">Ansprechpersonen</h2>
+  <div class="kgrid">
+    <div class="kbox"><h3>KiTa-Platz</h3><p>Marlene Ostrowski<br>Telefon 030 23125-210 · kita@weidenbogen.example</p></div>
+    <div class="kbox"><h3>Aufnahme Jugend-WG</h3><p>Jonas Brehmer<br>Telefon 030 23125-230 · kompass@weidenbogen.example</p></div>
+    <div class="kbox"><h3>Zimmer in der Senioren-WG</h3><p>Heike Dombrowski<br>Telefon 030 23125-240 · muehlenteich@weidenbogen.example</p></div>
+    <div class="kbox"><h3>Pflege zu Hause</h3><p>Sevgi Arslan<br>Telefon 030 23125-250 · mobil@weidenbogen.example</p></div>
+    <div class="kbox"><h3>Rechnungen und Abrechnung</h3><p>Yasemin Polat<br>Telefon 030 23125-220</p></div>
+    <div class="kbox"><h3>Bewerbung und Praktikum</h3><p>Frank Lindner<br>Telefon 030 23125-201</p></div>
+  </div>
+  <h2 class="sec">Unterstützen</h2>
+  <p>Ehrenamtliche helfen bei der Lernzeit in der Kompass-WG, lesen in der KiTa vor oder begleiten Spaziergänge am Mühlenteich. Spenden fließen in Projekte, die keine Kasse bezahlt.</p>
+  <p class="note">Spendenkonto (Muster): Musterbank Berlin, IBAN DE00 0000 0000 0000 0000 00</p>
+  <p class="note">Weidenbogen ist ein Modellunternehmen. Alle Kontaktdaten sind erfunden.</p>
+</div></section>
+
+<section id="v-faq" data-v="faq"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Service</span><h1>Häufige Fragen (FAQ)</h1><p class="lead">Hier finden Sie Antworten auf die Fragen, die uns Eltern, Angehörige und Jugendliche am häufigsten stellen.</p></div>
+  <div id="faqlist" style="max-width:820px"></div>
+</div></section>
+
+<section id="v-impressum" data-v="impressum"><div class="wrap">
+  <div class="viewhead"><span class="eyebrow">Rechtliches</span><h1>Impressum der Modellfirma</h1></div>
+  <div class="kgrid">
+    <div class="kbox"><h3>Angaben zum Unternehmen</h3><p>Weidenbogen Sozialwerk Berlin gGmbH<br>Geschäftsführerin: Dr. Annika Behrendsen<br>Weidenbogenweg 41<br>13187 Berlin</p></div>
+    <div class="kbox"><h3>Register</h3><p>Amtsgericht Charlottenburg<br>HRB 99999 B (erfunden)<br>Gesellschafterin: Weidenbogen e.V.</p></div>
+    <div class="kbox"><h3>Kontakt</h3><p>Telefon: 030 23125-200<br>E-Mail: info@weidenbogen.example</p></div>
+  </div>
+  <h2 class="sec">Hinweis zu dieser Lernseite</h2>
+  <p>Weidenbogen ist ein erfundenes Modellunternehmen für den Unterricht an der Hermann-Scheer-Schule. Firma, Personen, Adressen, Telefonnummern, E-Mail-Adressen und Kontodaten sind erfunden. Die Bezirke sind echt. Ähnlichkeiten mit echten Trägern sind nicht beabsichtigt.</p>
+  <p>Diese Lernseite speichert deinen Namen, deine Häkchen und deine Quiz-Antworten nur im Browser deines Geräts. Nichts wird an einen Server geschickt.</p>
+</div></section>
+
+<!-- PORTAL -->
+<section id="v-posteingang" data-v="posteingang">
+  <div class="wrap"><div class="ptop"><h1>Posteingang</h1><span id="whoami">Angemeldet als Auszubildende:r, Verwaltung</span></div></div>
+  <div class="wrap"><div>
+    <p class="note">Gemeinsames Postfach info@weidenbogen.example. Neue Nachrichten bitte an die richtige Stelle im Organigramm weiterleiten.</p>
+    <div class="inbox"><div class="ilist" id="ilist"></div><div class="mail" id="mail" aria-live="polite"></div></div>
+  </div></div>
+</section><section id="v-dienstplan" data-v="dienstplan">
+  <div class="wrap"><div class="ptop"><h1>Dienstplan Jugend-WG Kompass</h1><span>KW 51, 14. bis 20. Dezember 2026</span></div></div>
+  <div class="wrap"><div>
+    <p><span class="s sF">F</span> Frühdienst 6:00 bis 14:30 · <span class="s sS">S</span> Spätdienst 14:00 bis 22:30 · <span class="s sN">N</span> Nachtbereitschaft 22:00 bis 6:30 · <span class="s sU">U</span> Urlaub · <span class="s sX">–</span> frei</p>
+    <div class="scroll"><table class="shift"><thead><tr><th>Mitarbeiter:in</th><th>Mo</th><th>Di</th><th>Mi</th><th>Do</th><th>Fr</th><th>Sa</th><th>So</th><th class="n">Std.</th></tr></thead><tbody id="dplan"></tbody></table></div>
+    <p class="note" style="margin-top:10px">Wochenstunden werden aus den Diensten berechnet: F und S je 8 Stunden (mit 30 Minuten Pause), N zählt 4 Stunden (Bereitschaft zu 50 %). Urlaub zählt 7,8 Stunden.</p>
+  </div></div>
+</section><section id="v-belegung" data-v="belegung">
+  <div class="wrap"><div class="ptop"><h1>Belegung</h1><span>Stand 11. Dezember 2026</span></div></div>
+  <div class="wrap"><div class="two">
+    <div><h2>Plätze nach Einrichtung</h2><div id="beleg"></div></div>
+    <div><h2>Weidenbogen mobil nach Pflegegrad</h2><div id="pgrad"></div><p class="note">Nur Kund:innen mit Pflegegrad. 12 weitere erhalten ausschließlich Behandlungspflege nach SGB V.</p></div>
+  </div></div>
+</section><section id="v-touren" data-v="touren">
+  <div class="wrap"><div class="ptop"><h1>Frühtour 2, Pankow-Heinersdorf</h1><span>Freitag, 11. Dezember 2026 · Pflegefachkraft Lukas Wendt · Wagen B-WB 1212</span></div></div>
+  <div class="wrap"><div class="two">
+    <div><ol class="tour" id="tour"></ol></div>
+    <div>
+      <h2>Abkürzungen</h2>
+      <dl class="kv"><dt>GP</dt><dd>Grundpflege (körperbezogene Pflege)</dd><dt>BP</dt><dd>Behandlungspflege nach Verordnung</dd><dt>HW</dt><dd>Hilfen im Haushalt</dd><dt>BB</dt><dd>Beratungsbesuch § 37.3</dd></dl>
+      <p class="note" style="margin-top:14px">Die Tour endet am Mühlenteich. Dort übergibt Lukas Wendt an den Spätdienst. Ankunftszeiten können um 15 Minuten abweichen.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ARBEITSBEREICH -->
+<section id="v-arbeitsbereich" data-v="arbeitsbereich"><div class="wrap abwrap">
+  <span class="abpill">Für den Unterricht</span>
+  <h1>Arbeitsbereich</h1>
+  <p class="lead">Du arbeitest bei Weidenbogen mit: in der KiTa, in der Jugend-WG, in der Senioren-WG oder im Pflegedienst. Hier findest du die Themen und Übungen dazu, geordnet nach den vier Lernfeldern des Berufsfelds Sozialwesen.</p>
+  <div class="how"><div><b>1. Thema öffnen</b>Arbeite die Themen der Reihe nach durch.</div><div><b>2. Schritte bearbeiten</b>Webseite erkunden, Übung starten, Quiz lösen.</div><div><b>3. Speichern und abgeben</b>Speichere deine Datei in IServ und schicke sie deiner Lehrkraft.</div></div>
+  <div class="btns"><a class="abtn" id="startbtn" href="#einrichtungen">Mit Thema 1.2 starten →</a><a class="abtn w" href="#start">Zur Webseite von Weidenbogen ↗</a></div>
+  <p class="note" style="margin-top:18px">Integrierte Berufsausbildungsvorbereitung (IBA), Berufsfeld Sozialwesen, nach dem Rahmenlehrplan Teil C 2 (Berlin, Stand 16.06.2021).</p>
+  <div id="lfs"></div>
+</div></section>
+
+<section id="v-einrichtungen" data-v="einrichtungen"><div class="wrap abwrap">
+  <span class="abpill">Arbeitsbereich · Lernfeld 1</span>
+  <h1>Einrichtungen kennenlernen</h1>
+  <p class="lead">Du beginnst dein Praktikum bei Weidenbogen. Bevor du am Empfang Anrufe annimmst, musst du wissen, welche Einrichtungen es gibt, was sie anbieten und wer dort zuständig ist.</p>
+  <h2>So gehst du vor</h2>
+  <p class="prog" id="prog"></p>
+  <ol class="tline" id="steps">
+    <li><span class="tno">1</span><div class="ucard"><span class="wo">Auf der Webseite · Angebote</span><span class="stype">Erkunden</span><h3>Die vier Einrichtungen ansehen</h3><p>Lies die Seiten zu KiTa, Jugend-WG, Senioren-WG und Pflegedienst. Notiere für jede Einrichtung: Wer wird betreut? Wie viele Plätze? Wer ist Ansprechperson?</p><span class="meta">ca. 15 Minuten</span><div class="act"><a class="btn" href="#angebote">Zur Webseite ↗</a><label class="done"><input type="checkbox" data-step="e1"> Erledigt</label></div></div></li>
+    <li><span class="tno">2</span><div class="ucard"><span class="wo portal">Im Mitarbeiter-Portal · Posteingang</span><span class="stype">Erkunden</span><h3>Den Posteingang lesen</h3><p>Öffne die sechs Nachrichten. Für welche Einrichtung ist jede Nachricht gedacht?</p><span class="meta">ca. 5 Minuten</span><div class="act"><a class="btn" href="#posteingang">Zum Posteingang ↗</a><label class="done"><input type="checkbox" data-step="e2"> Erledigt</label></div></div></li>
+    <li><span class="tno">3</span><div class="ucard"><span class="stype">Online-Übung</span><h3>Quiz: Einrichtungen bei Weidenbogen</h3><p>Acht Fragen zu den Einrichtungen, zur Belegung und zum Dienstplan. Mit „Prüfen“ siehst du, was schon stimmt.</p><span class="meta">8 Fragen · ca. 10 Minuten</span><div class="act"><a class="btn" href="#quiz-einrichtungen">Starten</a><label class="done"><input type="checkbox" data-step="e3"> Erledigt</label></div></div></li>
+    <li><span class="tno">✓</span><div class="finish"><b>Abgeben</b><ol><li>Trage oben deinen Namen ein.</li><li>Mache ein Bildschirmfoto von deinem Quiz-Ergebnis.</li><li>Lege es in IServ unter „Dateien“ ab und schicke es deiner Lehrkraft.</li></ol></div></li>
+  </ol>
+</div></section>
+
+<section id="v-quiz-einrichtungen" data-v="quiz-einrichtungen"><div class="wrap abwrap">
+  <span class="abpill">Lernfeld 1 · Online-Übung</span>
+  <h1>Quiz: Einrichtungen bei Weidenbogen</h1>
+  <div class="task"><b>Aufgabe:</b> Beantworte die acht Fragen. Nutze dafür die Webseite (Angebote, Über uns, Kontakt, FAQ) und das Mitarbeiter-Portal. Klicke danach auf „Prüfen“. Deine Antworten bleiben auf diesem Gerät gespeichert.</div>
+  <form id="quiz"></form>
+  <div class="btns"><button class="btn" type="button" id="check">Prüfen</button><button class="btn ghost" type="button" id="reset">Antworten löschen</button><a class="btn ghost" href="#einrichtungen">Zurück zum Thema</a></div>
+  <p id="score" style="font-weight:800;font-size:20px" aria-live="polite"></p>
+</div></section>
+</main>
+
+<footer class="sitefoot"><div class="wrap">
+  <div class="footrow"><nav class="footnav"><a href="#impressum">Impressum der Modellfirma</a><a href="#kontakt">Kontakt</a><a href="#faq">FAQ</a></nav><a class="abfoot" href="#arbeitsbereich">Arbeitsbereich ↗</a></div>
+  <div class="footrow" style="margin-top:12px"><button class="wipe" type="button" id="wipe">Alles auf diesem Gerät löschen</button><span class="note">Nur am Ende der Einheit oder für eine neue Person.</span></div>
+  <p class="note" style="margin-top:10px">Weidenbogen ist ein erfundenes Modellunternehmen für den Unterricht. Personen, Adressen und Kontaktdaten sind erfunden.</p>
+</div></footer>
+<div class="legal">Lernsystem der Hermann-Scheer-Schule · <a href="../">Alle Modellbetriebe</a> · <a href="#impressum">Impressum der Modellfirma</a></div>
+
+<dialog id="namedlg"><form method="dialog" id="nameform"><h3>Dein Name</h3><p class="note">Dein Name erscheint im Portal und im Arbeitsbereich. Er bleibt nur auf diesem Gerät.</p><label for="nameinp">Vorname</label><input id="nameinp" autocomplete="given-name" maxlength="40"><div class="btns"><button class="btn" value="ok">Speichern</button><button class="btn ghost" value="del" type="submit">Nicht du? Alles löschen</button></div></form></dialog>
+
+<script>
+
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('weidenbogen:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('weidenbogen:'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('weidenbogen:'+k)}catch(e){}}};
+
+/* Szene */
+const sc=$('#scene');
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+let br='';
+for(let i=0;i<54;i++){const t=i/53,x=350+t*500,y=118-Math.sin(t*Math.PI)*62+rnd()*12,l=50+rnd()*70*(1-Math.sin(t*Math.PI))+30;br+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}q${(rnd()*30-15).toFixed(0)} ${(l/2).toFixed(0)} ${(rnd()*20-10).toFixed(0)} ${l.toFixed(0)}" stroke="${i%3?'#7fb7a6':'#a9d1bf'}" stroke-width="${(2+rnd()*2).toFixed(1)}" fill="none" stroke-linecap="round" opacity=".85"/>`}
+const house=(x,w,h,roof,body,label,extra='')=>`<g transform="translate(${x} ${330-h})"><path d="M-8 22L${w/2} -18L${w+8} 22z" fill="${roof}"/><rect y="20" width="${w}" height="${h-20}" fill="${body}"/><rect y="20" width="${w*.3}" height="${h-20}" fill="#000" opacity=".08"/>${extra}<rect x="${w/2-12}" y="${h-46}" width="24" height="46" fill="#0b3842"/></g>`;
+const win=(w,n)=>Array.from({length:n},(_,i)=>`<rect x="${12+i*((w-24)/n)}" y="38" width="${(w-24)/n-10}" height="20" fill="#ffe3b8"/>`).join('');
+sc.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4c5c"/><stop offset="1" stop-color="#2f7180"/></linearGradient></defs>
+<rect width="1200" height="420" fill="url(#sky)"/>
+<circle cx="860" cy="64" r="34" fill="#f6b98a" opacity=".9"/>
+<path d="M0 300Q300 250 600 290T1200 280V420H0z" fill="#1e6170"/>
+<path d="M610 360C610 210 570 140 530 110" stroke="#5b3b2a" stroke-width="26" fill="none" stroke-linecap="round"/>
+<path d="M610 360C610 220 660 140 710 110" stroke="#6e4a35" stroke-width="20" fill="none" stroke-linecap="round"/>
+<path d="M330 170C390 50 810 50 870 170" stroke="#3f8f7a" stroke-width="44" fill="none" stroke-linecap="round"/>
+<path d="M350 160C410 64 790 64 850 160" stroke="#6fae96" stroke-width="18" fill="none" stroke-linecap="round"/>
+${br}
+${house(380,120,118,'#e4572e','#fff7ef','KiTa',win(120,3)+'<circle cx="104" cy="5" r="0"/>')}
+${house(518,100,140,'#0b3842','#f6b98a','WG',win(100,2))}
+${house(640,140,106,'#c8441f','#fff7ef','Senioren',win(140,3))}
+<rect x="0" y="330" width="1200" height="90" fill="#0b3842"/>
+<path d="M0 372H1200" stroke="#f6b98a" stroke-width="4" stroke-dasharray="30 26" opacity=".7"/>
+<g class="car"><g transform="translate(200 338)"><rect width="86" height="30" rx="8" fill="#fff"/><path d="M86 6h18l14 14v10H86z" fill="#f6b98a"/><circle cx="22" cy="32" r="9" fill="#111"/><circle cx="96" cy="32" r="9" fill="#111"/><path d="M38 9v14M31 16h14" stroke="#e4572e" stroke-width="4"/></g></g>`;
+
+$('#kitagroups').innerHTML=[['Igelgruppe (Krippe)','1 bis 3',12,'3'],['Spatzengruppe (Krippe)','1 bis 3',12,'3'],['Fuchsgruppe','3 bis 6',22,'2,5'],['Eulengruppe','3 bis 6',22,'2,5'],['Bibergruppe (mit Integration)','3 bis 6',17,'3']].map(r=>`<tr><td data-l="Gruppe">${r[0]}</td><td data-l="Alter">${r[1]} Jahre</td><td class="n" data-l="Plätze">${r[2]}</td><td data-l="Fachkräfte">${r[3]} Stellen</td></tr>`).join('');
+
+/* Karriere */
+const JOBS=[
+ ['Ausbildung Pflegefachfrau / Pflegefachmann','3 Jahre, generalistisch, Praxis bei Weidenbogen mobil und am Mühlenteich','Grundpflege begleiten, Pflegeplanung kennenlernen, Touren mitfahren, Dokumentation','Mittlerer Schulabschluss, Einfühlungsvermögen, Teamfähigkeit, Führerschein Klasse B ist hilfreich'],
+ ['Praxisintegrierte Ausbildung Erzieher:in (PiA)','3 Jahre, Schule und KiTa Weidennest im Wechsel','Kinder im Alltag begleiten, Projekte planen, Elterngespräche vorbereiten','Mittlerer Schulabschluss oder Sozialassistenz, Freude an Kindern, Geduld'],
+ ['Ausbildung Kaufleute im Gesundheitswesen','3 Jahre, Verwaltung in der Geschäftsstelle','Leistungen mit Pflegekassen abrechnen, Posteingang bearbeiten, Verträge vorbereiten','Mittlerer Schulabschluss, sicherer Umgang mit Zahlen und Texten, Freundlichkeit am Telefon'],
+ ['Praktikum in der Berufsvorbereitung (IBA)','Mehrere Wochen, in KiTa, Senioren-WG oder Hauswirtschaft, begleitet von einer festen Anleitung','Im Alltag mithelfen, Angebote für Kinder oder Senior:innen vorbereiten, beim Essen und in der Küche unterstützen','Schüler:in im Bildungsgang IBA, Interesse an Menschen, Pünktlichkeit, Freundlichkeit'],
+ ['Praktikum Sozialassistenz','Mehrere Wochen nach Plan der Schule, in KiTa, Jugend-WG oder Senioren-WG','Alltag mitgestalten, Angebote vorbereiten, beobachten und dokumentieren','Schüler:in der Fachschule Sozialassistenz, Zuverlässigkeit'],
+ ['Freiwilliges Soziales Jahr / Bundesfreiwilligendienst','12 Monate, Start im August oder September','In allen Bereichen möglich, auch als Fahrer:in für Weidenbogen mobil','Ab 16 Jahren, Interesse an sozialen Berufen']];
+$('#jobs').innerHTML=JOBS.map(j=>`<div class="card"><h3>${j[0]}</h3><p><b style="color:var(--ink)">${j[1]}</b></p><p style="margin-top:8px"><b style="color:var(--ink)">Aufgaben:</b> ${j[2]}</p><p style="margin-top:8px"><b style="color:var(--ink)">Das bringst du mit:</b> ${j[3]}</p></div>`).join('');
+
+/* FAQ */
+const FAQ=[
+ ['faq-kita-platz','Wie bekomme ich einen KiTa-Platz?','Beantragen Sie beim Jugendamt Ihres Bezirks einen Kita-Gutschein und sprechen Sie dann mit der Leitung Marlene Ostrowski. Plätze werden meist zum 1. August vergeben, Krippenplätze auch im laufenden Jahr. Die Betreuung ist in Berlin beitragsfrei, es fällt nur der Verpflegungsanteil von 23 € im Monat an.'],
+ ['faq-jugend','Kann sich ein Jugendlicher selbst für die Kompass-WG melden?','Jugendliche können sich jederzeit beraten lassen. Eine Aufnahme ist aber nur über das Jugendamt möglich, weil es die Hilfe bewilligt und bezahlt.'],
+ ['faq-wg-pflegedienst','Muss ich in der Senioren-WG Weidenbogen mobil als Pflegedienst nehmen?','Nein. In einer ambulant betreuten Wohngemeinschaft wählt jede Bewohnerin und jeder Bewohner den Pflegedienst frei.'],
+ ['faq-pflegegrad','Wir haben noch keinen Pflegegrad. Was tun?','Stellen Sie einen Antrag bei der Pflegekasse, ein Anruf genügt. Der Medizinische Dienst kommt dann zur Begutachtung. Wir helfen beim Antrag und können schon vorher als Selbstzahlerleistung pflegen.'],
+ ['faq-kosten','Was kostet der Pflegedienst?','Das hängt von den Leistungen ab. Nach dem kostenlosen Erstbesuch erhalten Sie einen Kostenvoranschlag. Die Pflegekasse übernimmt je nach Pflegegrad einen Teil, Behandlungspflege nach ärztlicher Verordnung zahlt die Krankenkasse.'],
+ ['faq-ehrenamt','Wie kann ich ehrenamtlich helfen?','Melden Sie sich in der Geschäftsstelle. Für die Arbeit mit Kindern und Jugendlichen brauchen wir ein erweitertes Führungszeugnis.']];
+const FG=[['KiTa',['faq-kita-platz']],['Jugend-WG',['faq-jugend']],['Pflege und Senioren-WG',['faq-wg-pflegedienst','faq-pflegegrad','faq-kosten']],['Mitmachen',['faq-ehrenamt']]];
+$('#faqlist').innerHTML=FG.map(([h,ids])=>`<h2 class="sec" style="margin-top:28px">${h}</h2>`+ids.map(id=>{const f=FAQ.find(x=>x[0]===id);return `<details id="${f[0]}"><summary>${f[1]}</summary><p>${f[2]}</p></details>`}).join('')).join('');
+
+/* Posteingang */
+const MAILS=[
+ {id:'m1',von:'Familie Kowalczyk',an:'info@',dat:'11.12.2026, 08:14',bet:'Krippenplatz für unsere Tochter',tag:'KiTa',t:`Guten Tag,
+
+unsere Tochter Mila wird im März ein Jahr alt. Wir möchten sie ab Mai für 35 Stunden in der Woche betreuen lassen, weil ich dann wieder arbeite.
+
+Haben Sie in der Krippe noch einen Platz frei? Was müssen wir dafür beantragen?
+
+Viele Grüße
+Agnieszka Kowalczyk`},
+ {id:'m2',von:'Jugendamt, Regionaler Sozialpädagogischer Dienst',an:'kompass@',dat:'10.12.2026, 15:40',bet:'Aufnahmeanfrage nach § 34 SGB VIII',tag:'Jugendhilfe',t:`Sehr geehrte Damen und Herren,
+
+wir suchen für einen 15-jährigen Jugendlichen kurzfristig einen Platz in einer Wohngruppe. Er besucht die 9. Klasse einer Integrierten Sekundarschule im Bezirk.
+
+Bitte teilen Sie uns mit, ob ab Januar ein Platz frei wird und wann ein Kennenlerngespräch möglich ist.
+
+Mit freundlichen Grüßen
+Frau Lindqvist, Sozialarbeiterin`},
+ {id:'m3',von:'Bernd Hagedorn',an:'info@',dat:'10.12.2026, 19:02',bet:'Meine Mutter kann nicht mehr allein wohnen',tag:'Pflege',t:`Hallo,
+
+meine Mutter (84) hat Pflegegrad 3 und eine beginnende Demenz. Sie lebt allein, und ich wohne 200 km entfernt. Letzte Woche ist sie gestürzt.
+
+Ist in der Senioren-WG ein Zimmer frei? Und was würde das im Monat kosten? Sie hat 1.450 € Rente.
+
+Bernd Hagedorn`},
+ {id:'m4',von:'Lukas Wendt',an:'mobil@',dat:'11.12.2026, 05:51',bet:'Krankmeldung',tag:'Personal',t:`Moin,
+
+ich bin heute krank und kann die Frühtour 2 nicht fahren. Die Krankmeldung vom Arzt reiche ich nach.
+
+Lukas`},
+ {id:'m5',von:'Pflegekasse Nordwest (Muster)',an:'info@',dat:'09.12.2026, 11:20',bet:'Kostenzusage Pflegesachleistung, Versicherte Ilse Marquardt',tag:'Abrechnung',t:`Sehr geehrte Damen und Herren,
+
+für Frau Ilse Marquardt wurde Pflegegrad 2 festgestellt. Wir übernehmen ab 01.12.2026 die Kosten für Pflegesachleistungen im Rahmen des gesetzlichen Höchstbetrags.
+
+Bitte rechnen Sie monatlich mit uns ab.
+
+Mit freundlichen Grüßen
+Ihre Pflegekasse`},
+ {id:'m6',von:'Gerda Petersen',an:'info@',dat:'08.12.2026, 22:37',bet:'Lärm in der Schöpfwerkstraße',tag:'Jugendhilfe',t:`Guten Abend,
+
+ich wohne neben Ihrer Wohngruppe. Seit einigen Abenden ist es nach 22 Uhr im Garten sehr laut. Ich habe nichts gegen die jungen Leute, aber ich muss früh aufstehen.
+
+Können Sie da etwas tun?
+
+Gerda Petersen`}];
+let cur=null,read=store.get('gelesen',[]);
+const drawList=()=>{const c=MAILS.filter(m=>!read.includes(m.id)).length;$('#pcount').textContent=c||'';$('#ilist').innerHTML=MAILS.map(m=>`<button type="button" data-id="${m.id}" class="${m.id===cur?'on':''} ${read.includes(m.id)?'':'neu'}"><span class="tag">${m.tag}</span><b>${esc(m.von)}</b><small>${esc(m.bet)}</small><small>${m.dat}</small></button>`).join('')};
+const openMail=id=>{const m=MAILS.find(x=>x.id===id);if(!m)return;cur=id;if(!read.includes(id)){read.push(id);store.set('gelesen',read)}
+ $('#mail').innerHTML=`<h2 style="font-size:24px">${esc(m.bet)}</h2><div class="meta">Von ${esc(m.von)} an ${m.an}weidenbogen.example · ${m.dat}</div><p>${esc(m.t)}</p>`;drawList()};
+$('#ilist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openMail(b.dataset.id)});
+drawList();
+
+/* Dienstplan */
+const DP=[['Jonas Brehmer (Teamleitung)','F F F F F – –'],['Aylin Doğan','S S – – F F F'],['Mats Hollerbach','N N N – – S S'],['Clara Wiegand','– – S S S N N'],['Rafael Okonkwo','F – N N N – –'],['Svenja Lütke','U U U U U – –']];
+const H={F:8,S:8,N:4,U:7.8,'–':0};
+$('#dplan').innerHTML=DP.map(([n,p])=>{const d=p.split(' ');const h=d.reduce((a,x)=>a+H[x],0);const c=x=>x==='–'?'X':x;return `<tr><td>${n}</td>${d.map(x=>`<td><span class="s s${c(x)}">${x}</span></td>`).join('')}<td class="n">${h.toLocaleString('de-DE')}</td></tr>`}).join('');
+
+/* Belegung */
+const BL=[['KiTa Weidennest, Krippe',24,24],['KiTa Weidennest, Elementar',61,58],['Jugend-WG Kompass',8,7],['Senioren-WG Am Mühlenteich',10,10]];
+$('#beleg').innerHTML=BL.map(([n,p,b])=>`<div style="margin:0 0 16px"><div style="display:flex;justify-content:space-between;gap:10px"><b>${n}</b><span style="white-space:nowrap">${b} von ${p} belegt</span></div><div class="bar"><i class="${b>=p?'voll':''}" style="width:${b/p*100}%"></i></div><small class="note">${b>=p?'voll belegt, Warteliste führen':(p-b)+' frei'}</small></div>`).join('');
+const PG=[[1,9],[2,41],[3,46],[4,27],[5,11]];const mx=Math.max(...PG.map(x=>x[1]));
+$('#pgrad').innerHTML=PG.map(([g,n])=>`<div style="display:grid;grid-template-columns:4em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:8px 0"><b>PG ${g}</b><div class="bar"><i style="width:${n/mx*100}%"></i></div><span style="text-align:right;font-variant-numeric:tabular-nums">${n}</span></div>`).join('')+`<p class="note">Zusammen ${PG.reduce((a,x)=>a+x[1],0)} Kund:innen mit Pflegegrad.</p>`;
+
+/* Tour */
+const TR=[['6:30','Ilse Marquardt','Lerchenweg 4','GP, Kompressionsstrümpfe (BP)'],['7:05','Horst Ebeling','Lerchenweg 19','Insulin (BP)'],['7:20','Erika und Walter Stenzel','Am Deich 2','GP für beide, Frühstück richten'],['8:10','Fatma Yıldız','Nordring 33','Verbandwechsel (BP)'],['8:35','Gisela Brandt','Nordring 51','GP, Medikamente stellen (BP)'],['9:20','Hannelore Voss','Kiebitzweg 7','BB, Pflegegeld-Empfängerin'],['10:00','Karl-Heinz Rademacher','Kiebitzweg 12','HW: Einkauf und Wäsche'],['11:15','Senioren-WG Am Mühlenteich','Mühlenweg 22','Übergabe, BP für 3 Bewohner:innen']];
+$('#tour').innerHTML=TR.map(t=>`<li><b class="t">${t[0]}</b><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pill">${t[3]}</span></li>`).join('');
+
+/* Name */
+const setName=()=>{const n=store.get('me','');$('#namebtn').textContent=n?n:'Name eintragen';$('#whoami').textContent='Angemeldet als '+(n||'Auszubildende:r')+', Verwaltung'};
+setName();
+$('#namebtn').addEventListener('click',()=>{$('#nameinp').value=store.get('me','');try{$("#namedlg").returnValue="";$("#namedlg").showModal()}catch(e){}});
+$('#namedlg').addEventListener('close',()=>{const v=$('#namedlg').returnValue;if(v==='ok'){store.set('me',$('#nameinp').value.trim().slice(0,40))}else if(v==='del'){wipeAll()}setName()});
+
+/* Quiz */
+const QZ=[
+ ['Welche Rechtsform hat der Träger Weidenbogen?',['eingetragener Verein (e.V.)','gemeinnützige GmbH (gGmbH)','Aktiengesellschaft (AG)'],1,'Über uns, Leitbild und Geschichte, oder das Impressum der Modellfirma.'],
+ ['Wie viele Plätze hat die KiTa Weidennest?',['85','64','112'],0,'Steht auf der Startseite und bei der KiTa.'],
+ ['Wer muss die Aufnahme eines Jugendlichen in die Kompass-WG anfragen?',['die Schule','der Jugendliche selbst','das Jugendamt'],2,'Siehe Angebote, Jugend-WG, Abschnitt Aufnahme, und die FAQ.'],
+ ['Was stimmt für die Senioren-WG Am Mühlenteich?',['Alle müssen Weidenbogen mobil als Pflegedienst nehmen.','Jede Person wählt ihren Pflegedienst frei.','Es gibt nachts keine Betreuung.'],1,'Ambulant betreute WG: freie Wahl des Pflegedienstes, Präsenzkraft rund um die Uhr.'],
+ ['Wer bezahlt Behandlungspflege wie einen Verbandwechsel nach ärztlicher Verordnung?',['die Krankenkasse','das Jugendamt','die Gemeinde'],0,'Pflegedienst, Tabelle Leistungen: § 37 SGB V.'],
+ ['An wen leitest du die Mail von Familie Kowalczyk im Posteingang weiter?',['Sevgi Arslan','Marlene Ostrowski','Jonas Brehmer'],1,'Es geht um einen Krippenplatz: Leitung der KiTa.'],
+ ['Die Mail von Herrn Hagedorn: Kannst du ihm sofort ein Zimmer anbieten?',['Ja, es ist ein Zimmer frei.','Nein, die Senioren-WG ist voll belegt.'],1,'Portal, Reiter Belegung: 10 von 10 belegt.'],
+ ['Wie viele Stunden arbeitet Clara Wiegand laut Dienstplan in KW 51?',['32','40','24'],0,'3 Spätdienste je 8 Stunden und 2 Nachtbereitschaften je 4 Stunden.']];
+const form=$('#quiz');
+const loadQuiz=()=>{const a=store.get('quiz',{});form.innerHTML=QZ.map((q,i)=>`<fieldset class="q" style="border:1px solid var(--line)"><legend><b>${i+1}. ${q[0]}</b></legend>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" id="q${i}o${j}" value="${j}" ${a[i]==j?'checked':''}> ${o}</label>`).join('')}<div class="fb" id="fb${i}"></div></fieldset>`).join('');$('#score').textContent=''};
+loadQuiz();
+form.addEventListener('change',e=>{const a=store.get('quiz',{});a[e.target.name.slice(1)]=+e.target.value;store.set('quiz',a)});
+$('#check').addEventListener('click',()=>{const a=store.get('quiz',{});let ok=0;QZ.forEach((q,i)=>{const f=$('#fb'+i);if(a[i]==null){f.className='fb no';f.textContent='Noch nicht beantwortet.';return}if(a[i]===q[2]){ok++;f.className='fb ok';f.textContent='Richtig.'}else{f.className='fb no';f.textContent='Noch nicht richtig. Tipp: '+q[3]}});const n=store.get('me','');$('#score').textContent=`${n?n+', du hast':'Du hast'} ${ok} von ${QZ.length} Fragen richtig.`});
+$('#reset').addEventListener('click',()=>{store.del('quiz');loadQuiz()});
+
+/* Lernfelder */
+const LF=[
+ ['1','Sich im Berufsfeld orientieren','Berufe, Einrichtungen und dein Praktikumsplatz im Sozialwesen',[
+   ['1.1','Berufe im Sozialwesen','Welche Berufe gibt es bei Weidenbogen, welche Wege führen dorthin?',null,'Material: Über uns, Karriere'],
+   ['1.2','Einrichtungen kennenlernen','KiTa, Jugend-WG, Senioren-WG und Pflegedienst unterscheiden','einrichtungen','2 Erkundungen · 1 Online-Quiz · ca. 30 Minuten'],
+   ['1.3','Einen Praktikumsplatz finden','Passt ein Praktikum bei Weidenbogen zu mir? Bewerbung und Praktikumsvertrag',null,'Material: Karriere, Praktikum IBA']]],
+ ['2','In sozialen Situationen kommunizieren','Gefühle erkennen, wertschätzend sprechen, Konflikte lösen',[
+   ['2.1','Gefühle und Bedürfnisse ausdrücken','Gefühle bei Kindern, Jugendlichen und Senior:innen erkennen und benennen',null,'Material: Stimmen auf der Startseite'],
+   ['2.2','Situationsgerecht kommunizieren','Anfragen im Posteingang beantworten, z. B. die Beschwerde wegen Lärm',null,'Material: Posteingang, FAQ']]],
+ ['3','Maßnahmen zur Gesundheitserhaltung anbieten','Hygiene, Gesundheitsförderung und gesunde Ernährung',[
+   ['3.1','Hygiene und Gesundheitsschutz','Händehygiene, Stress im Schichtdienst und wie man gesund bleibt',null,'Material: Dienstplan, Nachhaltigkeit'],
+   ['3.2','Gesundheitsförderung und Pflege','Vitalzeichen, rückengerechtes Arbeiten, Lagerung',null,'Material: Pflegedienst, Tourenplan'],
+   ['3.3','Gesunde Speisen anbieten','Den Speiseplan der KiTa prüfen und einen eigenen planen',null,'Material: Speiseplan KiTa']]],
+ ['4','Beschäftigungsangebote präsentieren','Entwicklung, Beziehung und Erziehung, eigene Angebote planen',[
+   ['4.1','Beziehung und Erziehung','Entwicklungsstufen von Kindern und Jugendlichen, Erziehungsstile',null,'Material: KiTa, Jugend-WG'],
+   ['4.2','Beschäftigungsangebote planen','Ein Angebot für die KiTa oder die Senioren-WG entwickeln und vorstellen',null,'Material: Tagesablauf KiTa, Angebote Senioren-WG']]]];
+$('#lfs').innerHTML=LF.map(([n,t,sub,th])=>`<h2 class="lfh"><span>Lernfeld ${n}</span> · ${t}</h2><p class="lfsub">${sub}</p><ol class="tline">${th.map(([no,ti,de,href,meta])=>href?`<li><span class="tno">${no}</span><a class="tcard" href="#${href}"><b>${ti}</b><span>${de}</span><em>${meta}</em></a></li>`:`<li class="soon"><span class="tno">${no}</span><div class="tcard"><b>${ti}</b><span>${de}</span><em>kommt bald · ${meta}</em></div></li>`).join('')}</ol>`).join('');
+
+/* Schritte abhaken */
+const drawProg=()=>{const d=store.get('schritte',{});const boxes=[...document.querySelectorAll('[data-step]')];boxes.forEach(b=>b.checked=!!d[b.dataset.step]);const n=boxes.filter(b=>b.checked).length;$('#prog').innerHTML=`<b>${n} von ${boxes.length} Schritten erledigt.</b> Hake ab, was du geschafft hast.`};
+$('#steps').addEventListener('change',e=>{const b=e.target.closest('[data-step]');if(!b)return;const d=store.get('schritte',{});d[b.dataset.step]=b.checked;store.set('schritte',d);drawProg()});
+drawProg();
+
+/* Alles löschen */
+function wipeAll(){['me','quiz','gelesen','schritte'].forEach(store.del);read=[];drawList();loadQuiz();drawProg();setName()}
+$('#wipe').addEventListener('click',()=>{wipeAll();$('#wipe').textContent='Gelöscht'});
+
+/* Router */
+const VIEWS=[...document.querySelectorAll('main>section')].map(x=>x.dataset.v);
+const ALIAS={kennenlernen:'einrichtungen',organigramm:'ueber-uns'};
+const AB=['arbeitsbereich','einrichtungen','quiz-einrichtungen'];
+const TABOF={kita:'angebote','jugend-wg':'angebote','senioren-wg':'angebote',pflegedienst:'angebote',karriere:'ueber-uns',nachhaltigkeit:'ueber-uns',leitbild:'ueber-uns'};
+const route=()=>{let h=location.hash.slice(1)||'start',anchor=null;h=ALIAS[h]||h;
+ if(!VIEWS.includes(h)){const el=document.getElementById(h);const sec=el&&el.closest('main>section');if(sec){anchor=el;h=sec.dataset.v}else h='start'}
+ document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('on',x.dataset.v===h));
+ document.body.classList.toggle('ab',AB.includes(h));
+ const t=TABOF[h]||h;document.querySelectorAll('.tab').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t));
+ if(h==='posteingang'&&!cur)openMail('m1');
+ if(anchor){anchor.scrollIntoView();if(anchor.tagName==='DETAILS')anchor.open=true}else window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);route();
+}
+
+</script>
+</body>
+</html>
