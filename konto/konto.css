@@ -1,0 +1,70 @@
+/* Anmeldung und Verwaltung: gleiche Farben wie die Landingpage, immer hell */
+:root{color-scheme:light;--bg:#e9ebee;--card:#fff;--ink:#1b1f24;--muted:#5a626c;--line:#d3d7dc;--acc:#1f4e79;--foot:#2a2f36;--footink:#e4e7eb;--mark:#fff1a8;--rot:#a4262c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+header{padding:16px 20px}
+header .in,footer .in{max-width:1100px;margin:0 auto;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.kontonav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:15px}
+.kontonav .wer{color:var(--muted)}
+.kontonav form{display:inline;margin:0}
+main{flex:1;padding:8px 20px 48px}
+.karte{max-width:1100px;margin:16px auto 0;background:var(--card);border-radius:16px;padding:clamp(20px,4vw,40px)}
+.schmal .karte{max-width:460px}
+.karte>h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 18px}
+h2{font-size:20px;margin:28px 0 10px}
+.formular{display:grid;gap:14px;margin:0 0 8px}
+.formular label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,select{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #b9bfc6;border-radius:10px;background:#fff;color:var(--ink);min-height:44px;width:100%}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:0}
+legend{font-weight:600;font-size:15px;padding:0 4px}
+label.haken{display:inline-flex !important;align-items:center;gap:6px;font-weight:400 !important;margin-right:14px;min-height:36px}
+label.haken input{width:auto;min-height:0}
+.knopf{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;justify-self:start}
+.knopf:hover{filter:brightness(1.1)}
+.knopf.gefahr{background:var(--rot)}
+button.link{font:inherit;font-size:15px;background:none;border:0;padding:4px 0;color:var(--acc);text-decoration:underline;cursor:pointer;min-height:32px}
+button.link.gefahr{color:var(--rot)}
+.meldung{padding:12px 16px;border-radius:10px;background:#eef3f8;border-left:4px solid var(--acc);margin:0 0 16px}
+.meldung.ok{background:#eaf5ec;border-color:#2f7d43}
+.meldung.fehler{background:#fbeaea;border-color:var(--rot)}
+.hinweis{border-left:4px solid var(--mark);background:#fffbe6;padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px}
+.klein{font-size:14px;color:var(--muted);font-weight:400}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f1f3f5;padding:1px 5px;border-radius:5px}
+.spalten{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.kasten{border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.kasten summary{font-weight:700;cursor:pointer;min-height:32px}
+.kasten[open] summary{margin-bottom:12px}
+.kasten.gefahr{margin-top:28px;border-color:#e3b9bb}
+.filter{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}
+.filter label{display:flex;align-items:center;gap:8px;font-size:15px}
+.filter select{width:auto}
+.tabelle{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr.gesperrt td{color:var(--muted)}
+td form{margin:0}
+td.aktionen{white-space:nowrap}
+td.aktionen form{display:block}
+form.betriebe label.haken{min-height:28px;margin-right:10px}
+.pille{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:#fbeaea;color:var(--rot)}
+.dateien{list-style:none;padding:0;margin:0}
+.dateien li{padding:6px 0;border-bottom:1px solid var(--line)}
+.dateien li.ordner{font-weight:700;border:0;padding-top:14px}
+.zugaenge{margin:0 0 24px}
+.zugaenge .kopfzeile{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kaertchen{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.kaertchen li{display:grid;gap:2px;border:1px dashed #9aa3ad;border-radius:10px;padding:12px 14px;break-inside:avoid}
+.kaertchen .seite{font-size:12px;color:var(--muted);font-weight:700}
+footer{background:var(--foot);color:var(--footink);padding:18px 20px;font-size:15px}
+footer nav{display:flex;gap:18px}
+footer a{color:var(--footink)}
+@media print{
+  header,footer,.nicht-drucken,.meldung,.karte>h1,.zugaenge .knopf{display:none!important}
+  body{background:#fff}.karte{padding:0;margin:0;max-width:none}
+  .kaertchen{grid-template-columns:repeat(3,1fr)}
+}

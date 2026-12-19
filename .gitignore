@@ -1,0 +1,6 @@
+# Zugangsdaten der Datenbank nie ins Repository
+konto/config.php
+
+# Hintergrundmaterial (Lösungen, Präsentationen) nur auf dem Server ablegen, das Repository ist öffentlich
+material/*/*
+!material/*/LIESMICH.txt

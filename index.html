@@ -19,6 +19,15 @@ a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 header{padding:18px 20px}
 header .in,main,footer .in{max-width:1100px;margin:0 auto;width:100%}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.konto{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px}
+.konto .wer{color:var(--muted)}
+.konto form{margin:0;display:inline}
+.konto a,.konto button.lk{color:var(--acc);font:inherit;font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.konto a.an{text-decoration:none;background:var(--acc);color:#fff;border-radius:99px;padding:0 18px}
+.zu .circ{filter:grayscale(1);opacity:.45}
+.zu .btn{cursor:not-allowed}
+.schloss{display:inline-flex;align-items:center;gap:4px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
 .brand svg{flex:none}
 main{flex:1;padding:8px 20px 56px}
@@ -70,6 +79,7 @@ footer a{color:var(--footink);min-height:44px;display:inline-flex;align-items:ce
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#1b1b1f"/><circle cx="25" cy="9" r="7" fill="#2f5d3a"/><circle cx="9" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" opacity=".5"/><circle cx="25" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" opacity=".5"/></svg>
     <span data-name>Klassenraumkreativ.de</span>
   </a>
+  <nav class="konto" id="konto" aria-label="Anmeldung"><a class="an" href="/konto/anmelden.php">Anmelden</a></nav>
 </div></header>
 
 <main>
@@ -79,7 +89,7 @@ footer a{color:var(--footink);min-height:44px;display:inline-flex;align-items:ce
       <h1>Willkommen bei <span data-name>Klassenraumkreativ.de</span></h1>
       <p class="lead">Schön, dass du da bist! Hier lernst du an Betrieben, die es so geben könnte.</p>
       <p>Für jeden Ausbildungsgang gibt es einen Modellbetrieb mit eigener Webseite: einen Shop, einen sozialen Träger und bald weitere. Die Betriebe sind ausgedacht, aber typisch für ihre Branche. Zu jeder Webseite gehören Arbeitsmaterialien, mit denen du Inhalte direkt an der Seite erarbeitest.</p>
-      <p>Wähle unten deinen Betrieb aus.</p>
+      <p id="hinweis-anmeldung">Melde dich mit dem Zugang von deiner Lehrkraft an und wähle dann deinen Betrieb.</p>
     </div>
 
     <ul class="grid" id="kreise" aria-label="Modellbetriebe"></ul>
@@ -156,11 +166,20 @@ footer a{color:var(--footink);min-height:44px;display:inline-flex;align-items:ce
       <h2>3. Hosting und Server-Logdateien</h2>
       <p>Diese Seite wird gehostet bei <span class="ph">Hosting-Anbieter, Sitz</span>. Beim Aufruf können technisch notwendige Daten verarbeitet werden, etwa IP-Adresse, Datum und Uhrzeit sowie Browsertyp. <span class="ph">Umfang, Rechtsgrundlage und Speicherdauer laut Anbieter eintragen</span></p>
 
-      <h2>4. Keine Anmeldung, keine Formulare</h2>
-      <p>Auf dieser Startseite gibt es keine Anmeldung, kein Kontaktformular und keine Analyse- oder Werbedienste. Schriften werden nicht von fremden Servern geladen. <span class="ph">Prüfen, ob das auch für die verlinkten Modellbetriebe gilt</span></p>
+      <h2>4. Anmeldung und Lernstand</h2>
+      <p>Die Modellbetriebe sind nur mit einem Zugang erreichbar, den die Lehrkraft bzw. die Verwaltung anlegt. Eine freie Registrierung gibt es nicht. Zugangsnamen sind Aliase (zum Beispiel „iba25a-07“) und enthalten keine Namen oder sonstigen Angaben zu Schülerinnen und Schülern.</p>
+      <p>Gespeichert werden in einer Datenbank auf dem Server dieser Seite:</p>
+      <ul>
+        <li>Zugangsname, Rolle (Schüler:in, Lehrkraft, Admin), Gruppe bzw. Klasse und die freigeschalteten Betriebe,</li>
+        <li>das Passwort nur als nicht umkehrbarer Hash,</li>
+        <li>Zeitpunkt der Anlage und der letzten Anmeldung,</li>
+        <li>der Lernstand in den Betrieben, also Bearbeitungsstände von Aufgaben und Übungen, damit an jedem Gerät weitergearbeitet werden kann. Namen, die man auf den Seiten selbst einträgt (Namensschild), bleiben nur im Browser des Geräts und werden nicht gespeichert.</li>
+        <li>Fehlgeschlagene Anmeldeversuche werden zum Schutz vor dem Erraten von Passwörtern 24 Stunden lang gespeichert, und zwar nur als Hash von Zugangsname und IP-Adresse.</li>
+      </ul>
+      <p>Für die Anmeldung wird ein technisch notwendiges Sitzungs-Cookie („krk_sitzung“) gesetzt, das beim Schließen des Browsers bzw. nach <span class="ph">4</span> Stunden ohne Aktivität verfällt. Rechtsgrundlage: <span class="ph">z. B. Art. 6 Abs. 1 lit. e DSGVO i. V. m. dem Schulgesetz des Landes; mit der Schule abstimmen</span>. Konten und Lernstände werden gelöscht, sobald sie nicht mehr gebraucht werden, spätestens <span class="ph">zum Ende des Schuljahres</span>. Es gibt kein Kontaktformular und keine Analyse- oder Werbedienste. Schriften werden nicht von fremden Servern geladen. <span class="ph">Prüfen, ob das auch für die Modellbetriebe gilt (Weidenbogen lädt noch Google Fonts)</span></p>
 
-      <h2>5. Externe Links</h2>
-      <p>Die Kreise führen zu Webseiten der Modellbetriebe, die auf anderen Diensten liegen können (zum Beispiel Kickloop auf Vercel). Für diese Seiten gelten die Datenschutzhinweise der jeweiligen Anbieter. <span class="ph">Anbieter je Modellbetrieb eintragen</span></p>
+      <h2>5. Modellbetriebe</h2>
+      <p>Die Modellbetriebe (zum Beispiel Kickloop und Weidenbogen) liegen auf demselben Server wie diese Startseite. Ihre eigenen Datenschutzhinweise ergänzen diese Erklärung.</p>
 
       <h2>6. Deine Rechte</h2>
       <p>Du hast nach der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21).</p>
@@ -206,16 +225,44 @@ footer a{color:var(--footink);min-height:44px;display:inline-flex;align-items:ce
   document.querySelectorAll('[data-name]').forEach(e => e.textContent = NAME);
   document.title = NAME;
 
-  document.getElementById('kreise').innerHTML = kreise.map(k => {
-    const bald = !k.url;
-    const href = bald ? '#' + k.id : k.url;
-    const ext = (bald || !/^https?:/.test(k.url)) ? '' : ' target="_blank" rel="noopener"';
-    return `<li class="${bald ? 'tba' : (k.logo ? 'logo' : '')}"><a class="btn" href="${href}"${ext} aria-label="${k.name}${bald ? ', kommt bald' : ', Webseite öffnen'}">
+  // erlaubt: null = nicht angemeldet bzw. unbekannt, sonst Liste der freigeschalteten Betriebe
+  function kreiseZeichnen(erlaubt) {
+    document.getElementById('kreise').innerHTML = kreise.map(k => {
+      const bald = !k.url;
+      const zu = !bald && Array.isArray(erlaubt) && !erlaubt.includes(k.id);
+      const href = bald ? '#' + k.id : k.url;
+      const ext = (bald || !/^https?:/.test(k.url)) ? '' : ' target="_blank" rel="noopener"';
+      const innen = `
       <span class="circ" style="--c:${k.c || ''};--ci:${k.ci || ''}">${k.logo || ic[k.icon]}</span>
       <span class="name">${k.name}</span>
-      ${bald ? '<span class="sub"><span class="pill">kommt bald</span></span>' : `<span class="sub">${k.sub}</span>`}
+      ${bald ? '<span class="sub"><span class="pill">kommt bald</span></span>'
+        : zu ? '<span class="sub"><span class="pill schloss">nicht freigeschaltet</span></span>'
+        : `<span class="sub">${k.sub}</span>`}`;
+      if (zu) return `<li class="${k.logo ? 'logo ' : ''}zu"><span class="btn" aria-label="${k.name}, für deinen Zugang nicht freigeschaltet">${innen}</span></li>`;
+      return `<li class="${bald ? 'tba' : (k.logo ? 'logo' : '')}"><a class="btn" href="${href}"${ext} aria-label="${k.name}${bald ? ', kommt bald' : ', Webseite öffnen'}">${innen}
     </a></li>`;
-  }).join('');
+    }).join('');
+  }
+  kreiseZeichnen(null);
+
+  // Anmeldung: Stand vom Server holen (konto/api.php). Ohne Server bleibt es beim Knopf „Anmelden“.
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  fetch('/konto/api.php?aktion=ich', {credentials: 'same-origin', cache: 'no-store'})
+    .then(r => r.ok ? r.json() : null)
+    .then(ich => {
+      if (!ich || !ich.angemeldet) return;
+      kreiseZeichnen(ich.betriebe);
+      document.getElementById('hinweis-anmeldung').textContent = ich.betriebe.length
+        ? 'Wähle unten deinen Betrieb aus.'
+        : 'Für deinen Zugang ist noch kein Betrieb freigeschaltet. Bitte wende dich an deine Lehrkraft.';
+      document.getElementById('konto').innerHTML =
+        `<span class="wer">Angemeldet: <b>${esc(ich.alias)}</b> · ${esc(ich.rolle_name)}</span>`
+        + (ich.material ? '<a href="/konto/material.php">Material</a>' : '')
+        + (ich.verwaltung ? '<a href="/konto/verwaltung.php">Verwaltung</a>' : '')
+        + '<a href="/konto/passwort.php">Passwort</a>'
+        + `<form method="post" action="/konto/abmelden.php"><input type="hidden" name="csrf" value="${esc(ich.csrf)}"><button class="lk">Abmelden</button></form>`;
+    })
+    .catch(() => {});
 
   const views = [...document.querySelectorAll('[data-view]')];
   function route() {

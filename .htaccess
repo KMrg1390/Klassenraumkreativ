@@ -1,0 +1,9 @@
+# Klassenraumkreativ.de: Modellbetriebe nur mit Anmeldung.
+# Alle Aufrufe der Betriebsordner gehen an den Torwächter konto/tor.php.
+# Absichtlich ohne <IfModule>: Fehlt mod_rewrite, soll lieber ein Fehler kommen,
+# als dass die Betriebe ungeschützt offen stehen.
+RewriteEngine On
+RewriteBase /
+
+# Neuer Betrieb: Namen hier ergänzen und in konto/inc/betriebe.php eintragen.
+RewriteRule ^(kickloop|weidenbogen)(/.*)?$ konto/tor.php [L,QSA]
