@@ -125,7 +125,7 @@ footer a{color:var(--footink);min-height:44px;display:inline-flex;align-items:ce
       <p><span class="ph">Name</span>, <span class="ph">Anschrift</span></p>
 
       <h2>Konzept und Umsetzung</h2>
-      <p>Sarah Dunkel und Kolja Maekelnburg, <span class="ph">Hermann-Scheer-Schule, Ort</span></p>
+      <p>Sarah Dunkel und Kolja Maekelnburg, Klassenraumkreativ.de</p>
 
       <h2>Hinweis zu den Modellbetrieben</h2>
       <p>Alle hier gezeigten Betriebe, Personen, Adressen und Angebote sind frei erfunden und dienen ausschließlich Unterrichtszwecken. Ähnlichkeiten mit realen Unternehmen sind nicht beabsichtigt.</p>
@@ -175,7 +175,7 @@ footer a{color:var(--footink);min-height:44px;display:inline-flex;align-items:ce
 </main>
 
 <footer><div class="in">
-  <span>© <span id="jahr"></span> <span data-name>Klassenraumkreativ.de</span> · Sarah Dunkel und Kolja Maekelnburg</span>
+  <span>© 2026, Klassenraumkreativ.de, S. Dunkel und K. Maekelnburg</span>
   <nav aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
 </div></footer>
 
@@ -205,7 +205,6 @@ footer a{color:var(--footink);min-height:44px;display:inline-flex;align-items:ce
 
   document.querySelectorAll('[data-name]').forEach(e => e.textContent = NAME);
   document.title = NAME;
-  document.getElementById('jahr').textContent = new Date().getFullYear();
 
   document.getElementById('kreise').innerHTML = kreise.map(k => {
     const bald = !k.url;
