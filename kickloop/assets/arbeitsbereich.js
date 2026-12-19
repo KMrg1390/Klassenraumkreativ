@@ -100,6 +100,8 @@
     });
     loesch.addEventListener("click", function () {
       if (!scharf) { scharf = true; loesch.textContent = "Wirklich alles löschen? Noch einmal klicken."; loesch.classList.add("scharf"); return; }
+      /* Mit Anmeldung: nur auf dem Gerät löschen, Lernstand im Konto bleibt. */ 
+      try { if (window.KRKLernstand) window.KRKLernstand.nurLokal(); } catch (e) {}
       try {
         Object.keys(localStorage).filter(function (k) { return /^(kickloop|marketing-training)/i.test(k); }).forEach(function (k) { localStorage.removeItem(k); });
         Object.keys(sessionStorage).filter(function (k) { return /^(kl:|kickloop)/i.test(k); }).forEach(function (k) { sessionStorage.removeItem(k); });

@@ -50,7 +50,7 @@
   } catch (e) {}
 
   /* 2. Änderungen ans Konto schicken */
-  var timer = null, abgemeldet = false;
+  var timer = null, abgemeldet = false, pausiert = false;
 
   function stand() {
     var o = {};
@@ -60,7 +60,7 @@
 
   function senden() {
     if (timer) { clearTimeout(timer); timer = null; }
-    if (abgemeldet) return Promise.resolve(false);
+    if (abgemeldet || pausiert) return Promise.resolve(false);
     var body = JSON.stringify({ betrieb: C.betrieb, daten: stand() });
     return fetch("/konto/api.php?aktion=lernstand", {
       method: "POST",
@@ -76,6 +76,7 @@
   }
 
   function geaendert() {
+    if (pausiert) return;
     try { orig.set.call(ls, OFFEN, "1"); } catch (e) {}
     if (timer) clearTimeout(timer);
     timer = setTimeout(senden, 1500);
@@ -97,6 +98,20 @@
     return r;
   };
 
+  /* „Alles auf diesem Gerät löschen“ der Betriebe ruft das vorher auf: Es wird nur auf dem Gerät
+     gelöscht, ans Konto geht bis zum nächsten Laden der Seite nichts mehr. Danach kommt der Stand aus dem Konto zurück. */
+  var HINWEIS = "klassenraumkreativ:nur-lokal";
+  window.KRKLernstand = {
+    nurLokal: function () {
+      pausiert = true;
+      if (timer) { clearTimeout(timer); timer = null; }
+      try { orig.rem.call(ls, OFFEN); } catch (e) {}
+      try { sessionStorage.setItem(HINWEIS, "1"); } catch (e) {}
+      meldung(LOKAL_TEXT);
+    }
+  };
+  var LOKAL_TEXT = "Auf diesem Gerät gelöscht. Dein Lernstand im Konto bleibt erhalten und ist beim nächsten Öffnen wieder da. Am geteilten Gerät bitte unten links abmelden.";
+
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && timer) senden(); });
   window.addEventListener("pagehide", function () { if (timer) senden(); });
   if (ls.getItem(OFFEN) === "1") timer = setTimeout(senden, 500);
@@ -112,14 +127,21 @@
     ".krk-hinweis a{color:inherit;font-weight:700}" +
     "@media print{.krk-ab,.krk-hinweis{display:none!important}}";
 
-  function hinweis() {
-    if (document.querySelector(".krk-hinweis")) return;
+  function meldung(text, link) {
+    if (!document.body) return;
+    var alt = document.querySelector(".krk-hinweis");
+    if (alt) alt.remove();
     var d = document.createElement("div");
     d.className = "krk-hinweis";
     d.setAttribute("role", "alert");
-    d.innerHTML = 'Du bist nicht mehr angemeldet. Dein Stand wird gerade nicht gespeichert. <a href="/konto/anmelden.php?weiter=' +
-      encodeURIComponent(location.pathname + location.search + location.hash) + '">Neu anmelden</a>';
+    d.textContent = text + " ";
+    if (link) { var a = document.createElement("a"); a.href = link[0]; a.textContent = link[1]; d.appendChild(a); }
     document.body.appendChild(d);
+    if (!link) setTimeout(function () { d.remove(); }, 9000);
+  }
+  function hinweis() {
+    meldung("Du bist nicht mehr angemeldet. Dein Stand wird gerade nicht gespeichert.",
+      ["/konto/anmelden.php?weiter=" + encodeURIComponent(location.pathname + location.search + location.hash), "Neu anmelden"]);
   }
 
   function knopf() {
@@ -143,6 +165,7 @@
       senden().then(function () { f.submit(); });
     });
     document.body.appendChild(f);
+    try { if (sessionStorage.getItem(HINWEIS)) { sessionStorage.removeItem(HINWEIS); meldung(LOKAL_TEXT); } } catch (e) {}
   }
   if (document.body) knopf(); else document.addEventListener("DOMContentLoaded", knopf);
 })();

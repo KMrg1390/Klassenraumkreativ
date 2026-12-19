@@ -2459,6 +2459,7 @@ function renderStart() {
 let resetArmedAll = false;
 $("#resetAll").addEventListener("click", e => {
   if (!resetArmedAll) { resetArmedAll = true; e.target.textContent = "Wirklich alles löschen? Nochmal klicken."; setTimeout(() => { resetArmedAll = false; e.target.textContent = "Alles auf diesem Computer löschen"; }, 4000); return; }
+  /* Mit Anmeldung: nur auf dem Gerät löschen, Lernstand im Konto bleibt. */ try { window.KRKLernstand && window.KRKLernstand.nurLokal(); } catch (_) {}
   try { [localStorage, sessionStorage].forEach(sp => Object.keys(sp).filter(k => /^(kickloop|marketing-training|kl:)/i.test(k)).forEach(k => sp.removeItem(k))); } catch (_) {}
   location.hash = "start"; location.reload();
 });
