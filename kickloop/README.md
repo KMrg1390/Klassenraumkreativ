@@ -2,7 +2,7 @@
 
 > Seit 19.12.2026 liegt Kickloop im Repo Klassenraumkreativ unter `/kickloop/` (www.klassenraumkreativ.de/kickloop/). Alle internen Pfade beginnen mit `/kickloop/`. `vercel.json` ist durch `.htaccess` ersetzt.
 
-Modellunternehmen Kickloop: Online-Shop und zugehörige Übungen · Hermann-Scheer-Schule · © Dnk, Mrg
+Modellunternehmen Kickloop: Online-Shop und zugehörige Übungen · © Klassenraumkreativ.de
 
 Statische Seiten auf Vercel. Jeder Push auf `main` wird automatisch veröffentlicht.
 
