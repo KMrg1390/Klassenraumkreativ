@@ -798,7 +798,7 @@ $('#steps').addEventListener('change',e=>{const b=e.target.closest('[data-step]'
 drawProg();
 
 /* Alles löschen */
-function wipeAll(){['me','quiz','gelesen','schritte'].forEach(store.del);read=[];drawList();loadQuiz();drawProg();setName()}
+function wipeAll(){/* Mit Anmeldung: nur auf dem Gerät löschen, Lernstand im Konto bleibt. */ try{window.KRKLernstand&&window.KRKLernstand.nurLokal()}catch(e){}['me','quiz','gelesen','schritte'].forEach(store.del);read=[];drawList();loadQuiz();drawProg();setName()}
 $('#wipe').addEventListener('click',()=>{wipeAll();$('#wipe').textContent='Gelöscht'});
 
 /* Router */

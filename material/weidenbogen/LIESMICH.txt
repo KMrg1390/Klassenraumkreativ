@@ -1,0 +1,5 @@
+Hintergrundmaterial für Lehrkräfte zu Weidenbogen (Präsentationen, Lösungen usw.).
+Dateien hier ablegen, gern in Unterordnern (z. B. LF2/, LF3/).
+Sie erscheinen nach der Anmeldung als Lehrkraft unter /konto/material.php.
+Dieser Ordner ist für Besucher direkt nicht erreichbar.
+Lösungen nicht in das öffentliche GitHub-Repository legen, sondern nur auf den Server hochladen.
