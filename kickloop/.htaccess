@@ -1,0 +1,16 @@
+# Kickloop unter /kickloop/ (Mittwald, Apache). Ersetzt die frühere vercel.json.
+ErrorDocument 404 /kickloop/404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Kickloop nennt echte Marken mit Preisen: nicht in Suchmaschinen aufnehmen (gilt auch für PDF und Bilder).
+  Header always set X-Robots-Tag "noindex"
+</IfModule>
+
+# QR-Codes auf Arbeitsblättern
+<IfModule mod_alias.c>
+  RedirectMatch 302 ^/kickloop/qr/anfrage/?$ /kickloop/uebungen/lf3-bezugsquellen-anfrage.html
+  RedirectMatch 302 ^/kickloop/qr/angebot/?$ /kickloop/uebungen/lf3-angebotsvergleich.html
+</IfModule>

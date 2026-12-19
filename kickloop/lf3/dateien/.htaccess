@@ -1,0 +1,4 @@
+# Dateien aus LF 3 immer herunterladen statt im Browser öffnen
+<IfModule mod_headers.c>
+  Header set Content-Disposition "attachment"
+</IfModule>

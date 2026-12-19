@@ -1,0 +1,7 @@
+/* Schwarze Leiste ganz unten auf jeder Seite: echtes Impressum und Datenschutz. */
+html:root{position:relative;min-height:100%;box-sizing:border-box;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.rechtsleiste{position:absolute;left:0;right:0;bottom:0;height:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:8px 28px;background:#000;font-family:Archivo,system-ui,sans-serif;font-size:15px;line-height:1.2}
+.rechtsleiste a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#C7F105;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.rechtsleiste a:hover{text-decoration-thickness:3px}
+.rechtsleiste a:focus-visible{outline:2px solid #C7F105;outline-offset:2px}
+@media print{html:root{padding-bottom:0}.rechtsleiste{display:none}}

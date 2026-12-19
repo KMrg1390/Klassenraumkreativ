@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Übung: Willenserklärungen · Arbeitsbereich Kickloop</title>
+<meta name="description" content="Online-Übung zu Arbeitsblatt 1: Willenserklärungen erkennen, ein- und zweiseitige Rechtsgeschäfte unterscheiden, Testament begründen. Ergebnis als PDF.">
+<link rel="stylesheet" href="/kickloop/assets/schriften.css">
+<link rel="stylesheet" href="/kickloop/assets/unterseite.css">
+<link rel="stylesheet" href="/kickloop/assets/arbeitsbereich.css">
+<link rel="icon" href="/kickloop/assets/icon-arbeitsbereich.svg" type="image/svg+xml">
+<script src="/kickloop/assets/arbeitsbereich.js" defer></script>
+<style>
+/* Übung Willenserklärungen (21.11.2026). Stand im Browser unter kickloop:willenserklaerungen. */
+main{max-width:860px}
+.ok-c{--ok:#2E7D4F;--ok-soft:#E4F2E9;--bad:#B3412F;--bad-soft:#F8E6E2}
+@media (prefers-color-scheme:dark){.ok-c{--ok:#6CC592;--ok-soft:#1C3325;--bad:#EE8B78;--bad-soft:#3A2420}}
+.task{background:var(--lime-soft);border:2px solid #000;border-radius:14px;padding:12px 16px;margin:18px 0 6px;font-size:1rem}
+.task b{font-family:var(--display);font-stretch:100%}
+.me{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--lime-soft);border:2px solid #000;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:1rem}
+.me input{flex:1;min-width:200px}
+html.kl-hat-name .me{display:none}
+section.auf{margin-top:30px}
+section.auf h2{font-size:1.45rem;display:flex;align-items:center;gap:10px}
+section.auf h2 .nr{font-family:var(--display);font-stretch:100%;background:var(--amber);color:#000;border-radius:999px;padding:2px 12px;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.auf>p{margin:.5rem 0 .8rem;max-width:66ch}
+.q{background:var(--surface);border:1.5px solid var(--sand);border-radius:12px;padding:12px 14px;margin:10px 0;display:grid;gap:10px}
+.q.ok{border-color:var(--ok);background:var(--ok-soft)}
+.q.no{border-color:var(--bad)}
+.qt{display:flex;gap:10px;font-size:1.05rem}
+.qt .l{font-family:var(--display);font-stretch:100%;font-weight:700;color:var(--muted);flex:none;width:1.4em}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-left:calc(1.4em + 10px)}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span.cap{font-size:.9rem;color:var(--ink-2);margin-right:2px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1.5px solid var(--sand);border-radius:999px;background:var(--surface);font-size:1rem;cursor:pointer;user-select:none}
+.chip span svg{width:26px;height:26px;flex:none}
+.chip input:checked+span{border-color:#000;background:var(--lime);color:#000;font-weight:700}
+.chip input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.chip input:disabled+span{opacity:.4;cursor:not-allowed}
+.fb{font-size:1rem;padding-left:calc(1.4em + 10px)}
+.fb:empty{display:none}
+.fb.good{color:var(--ok)} .fb.bad{color:var(--bad)}
+.fb b{font-family:var(--display);font-stretch:100%}
+textarea{width:100%;min-height:150px;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--sand);border-radius:12px;padding:10px 12px;resize:vertical}
+input[type=text]{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--sand);border-radius:10px;padding:8px 10px;min-height:44px}
+.muster{background:var(--amber-soft);border-radius:12px;padding:12px 16px;font-size:1rem;margin-top:10px}
+.muster b{font-family:var(--display);font-stretch:100%}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:1rem;min-height:44px;border:2px solid #000;border-radius:999px;padding:8px 20px;cursor:pointer;background:#C7F105;color:#000}
+.btn:hover{background:#B5DC04}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--sand)}
+.btn.dl{background:var(--amber);border-color:#000}
+.err{color:var(--bad);font-size:.95rem}
+.score{font-family:var(--display);font-stretch:100%;font-weight:700}
+.meter{flex:1;min-width:140px;max-width:260px;height:10px;background:var(--sand);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.ende{margin-top:34px;background:var(--surface);border:2px solid #000;border-radius:16px;padding:16px 18px}
+.ende h2{font-size:1.3rem}
+.ende p{margin:.4rem 0 0;font-size:1rem;color:var(--ink-2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#C7F105;border-radius:999px;padding:10px 18px;font-family:var(--display);font-weight:700;font-size:.95rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="/kickloop/assets/rechtsleiste.css">
+</head><body class="ok-c">
+<noscript><p style="padding:12px 0"><a href="/kickloop/lf3/kaufvertrag.html">← Der Kaufvertrag</a></p></noscript>
+<main>
+  <span class="eyebrow">Arbeitsbereich · Lernfeld 3 · Online-Übung</span>
+  <h1>Übung: Willenserklärungen</h1>
+  <p class="lead">Drei Aufgaben zu Arbeitsblatt 1 und 1.1. Klicke bei jeder Aufgabe auf <b>Prüfen</b>. Am Ende lädst du dein Ergebnis als PDF herunter.</p>
+  <div class="task"><b>Tipp:</b> Nimm deine Übersichten aus Arbeitsblatt 1 und 1.1 zur Hilfe. Deine Antworten bleiben in diesem Browser gespeichert, bis du die Übung neu startest.</div>
+  <label class="me"><b>Dein Name</b><input type="text" id="meName" autocomplete="name" placeholder="Vor- und Nachname"></label>
+
+  <section class="auf" id="a1">
+    <h2><span class="nr">Aufgabe 1</span>Willenserklärung – ja oder nein?</h2>
+    <p><b>Kreuze an</b>, ob es sich um eine Willenserklärung handelt. Gib zudem an, auf welche Art sie abgegeben wird.</p>
+    <div id="a1q"></div>
+    <div class="bar"><button class="btn" data-check="1">Prüfen</button><span class="err" id="err1" role="alert"></span><span id="sc1" class="bar" style="margin:0"></span></div>
+  </section>
+
+  <section class="auf" id="a2">
+    <h2><span class="nr">Aufgabe 2</span>Einseitig oder zweiseitig?</h2>
+    <p><b>Entscheide</b>, ob in den Fällen ein einseitiges oder zweiseitiges Rechtsgeschäft vorliegt.</p>
+    <div id="a2q"></div>
+    <div class="bar"><button class="btn" data-check="2">Prüfen</button><span class="err" id="err2" role="alert"></span><span id="sc2" class="bar" style="margin:0"></span></div>
+  </section>
+
+  <section class="auf" id="a3">
+    <h2><span class="nr">Aufgabe 3</span>Das Testament von Herrn Adam</h2>
+    <p>Herr Adam hat ein Testament errichtet und keiner Person etwas davon gesagt. <b>Begründe</b>, ob hier ein gültiges Rechtsgeschäft vorliegt.</p>
+    <textarea id="a3t" aria-label="Deine Begründung" placeholder="Schreibe in ganzen Sätzen."></textarea>
+    <div class="bar"><button class="btn" data-check="3">Mit Musterlösung vergleichen</button><span class="err" id="err3" role="alert"></span></div>
+    <div id="a3m"></div>
+  </section>
+
+  <div class="ende">
+    <h2>Fertig? Ergebnis herunterladen</h2>
+    <p>Die PDF enthält deinen Namen, alle Antworten, die Auswertung von Aufgabe 1 und 2 und deine Begründung. Speichere sie in IServ.</p>
+    <div class="bar"><button class="btn dl" id="dl">⬇ Ergebnis als PDF</button><button class="btn ghost" id="reset">Übung neu starten</button></div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<footer>Kickloop ist ein erfundenes Modellunternehmen für den Unterricht · © Dnk, Mrg · Hermann-Scheer-Schule · Aufgaben nach einer Vorlage von Maekelnburg (12-2021)</footer>
+<nav class="rechtsleiste" aria-label="Rechtliches"><a href="/kickloop/impressum/">Impressum</a><a href="/kickloop/datenschutz/">Datenschutz</a></nav>
+
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* Piktogramme wie auf den Arbeitsblättern: Mund = mündlich, Notizzettel = schriftlich, Zahnräder = schlüssige Handlung */
+const ICON = {
+  muendlich: '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="29" cy="11" rx="8" ry="7" fill="#e9e9e9" stroke="#8d8d8d"/><path d="M4 24c4-6 9-7 13-4 1-1 2-1 3 0 5-3 10-2 13 4-9 1-20 1-29 0z" fill="#d9574f" stroke="#9e2f2b"/><path d="M4 24c9 1 20 1 29 0-4 8-24 8-29 0z" fill="#e46a62" stroke="#9e2f2b"/></svg>',
+  schriftlich: '<svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-5 20 20)"><rect x="7" y="7" width="26" height="26" fill="#f6b9b0" stroke="#d98f85"/><rect x="7" y="7" width="26" height="5" fill="#f1a196"/><g stroke="#5b4b4b" stroke-width="1.4" fill="none"><path d="M14 17h14M14 22h16M14 27h11"/></g><g fill="#5b4b4b"><circle cx="11" cy="17" r="1"/><circle cx="11" cy="22" r="1"/><circle cx="11" cy="27" r="1"/></g></g></svg>',
+  konkludent: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="24" r="10" fill="#3d5ea8" stroke="#253c74" stroke-width="3" stroke-dasharray="3 2.2"/><circle cx="16" cy="24" r="3" fill="#f4f1ea"/><circle cx="23" cy="10" r="6" fill="#f2a93b" stroke="#b8761b" stroke-width="2.4" stroke-dasharray="2.4 1.8"/><circle cx="32" cy="19" r="4.5" fill="#7fb77e" stroke="#4f8a4e" stroke-width="2" stroke-dasharray="2 1.5"/></svg>'
+};
+const ART = [["konkludent", "schlüssig (konkludent)"], ["muendlich", "mündlich"], ["schriftlich", "schriftlich"]];
+
+const A1 = [
+  { t: "Frau Krüger hebt die Hand bei der Versteigerung eines antiken Tisches. Sie erhält den Zuschlag.", ja: true, art: "konkludent",
+    why: "Das Handheben ist eine schlüssige Handlung: Allein daraus wird klar, dass sie den Tisch kaufen will." },
+  { t: "Bernd wirft 1,00 € in den Getränkeautomaten.", ja: true, art: "konkludent",
+    why: "Wie Kemal am Ticketautomaten: Das Einwerfen des Geldes ist die Willenserklärung." },
+  { t: "Ein Unternehmen bestellt Ware per E-Mail bei einem Lieferanten.", ja: true, art: "schriftlich",
+    why: "Die Bestellung wird schriftlich festgehalten – eine E-Mail ist Schrift." },
+  { t: "Karl fragt Moni: „Ich möchte spazieren gehen. Willst du mitkommen?“", ja: false, art: "",
+    why: "Karl will kein Rechtsgeschäft abschließen. Aus der Einladung entstehen keine Pflichten – deshalb ist es keine Willenserklärung." },
+  { t: "Ein Kunde bestellt telefonisch Ware.", ja: true, art: "muendlich",
+    why: "Am Telefon wird gesprochen: eine mündliche Willenserklärung." },
+  { t: "Ein Mitarbeiter gibt einen Brief mit seiner Kündigung in der Personalabteilung ab.", ja: true, art: "schriftlich",
+    why: "Die Kündigung steht im Brief, sie ist also schriftlich." }
+];
+const A2 = [
+  { t: "Arian hat keine Lust mehr auf seine Ausbildung. Er reicht bei seinem Chef die Kündigung ein.", a: "ein",
+    why: "Für die Kündigung reicht Arians Willenserklärung. Der Chef muss nicht zustimmen." },
+  { t: "Tina bekommt von ihrer Oma 50 € zugesteckt.", a: "zwei",
+    why: "Eine Schenkung ist ein Vertrag: Die Oma schenkt (Antrag), Tina nimmt das Geld an (Annahme)." },
+  { t: "Arian schließt einen neuen Ausbildungsvertrag bei einem anderen Unternehmen ab.", a: "zwei",
+    why: "Ein Vertrag braucht zwei übereinstimmende Willenserklärungen: Antrag und Annahme." },
+  { t: "Michael geht beim Aldi einkaufen. Seine Einkäufe bezahlt er an der Kasse.", a: "zwei",
+    why: "Ein Kaufvertrag zwischen Michael (Käufer) und dem Supermarkt (Verkäufer)." }
+];
+const MUSTER = "Ja, das Rechtsgeschäft ist gültig. Ein Testament ist ein einseitiges Rechtsgeschäft. Es entsteht allein durch die Willenserklärung von Herrn Adam. Niemand muss zustimmen, und Herr Adam muss es auch niemandem mitteilen. Wichtig ist nur die Form: Er muss das Testament eigenhändig schreiben und unterschreiben (oder es bei einem Notar errichten).";
+const STICH = ["einseitig", "eine Willenserklärung bzw. eine Person", "keine Zustimmung, keine Mitteilung nötig", "Form: eigenhändig geschrieben und unterschrieben"];
+
+/* ---------- Speicher ---------- */
+const KEY = "kickloop:willenserklaerungen";
+function leer() { return { a1: A1.map(() => ({ ja: "", art: "" })), a2: A2.map(() => ""), a3: "", chk: { 1: false, 2: false, 3: false } }; }
+let S = (() => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.a1 && d.a1.length === A1.length) return d; } catch (e) {} return leer(); })();
+const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function ich() { try { const m = JSON.parse(localStorage.getItem("kickloop:me")); return m && m.name ? m.name : ""; } catch (e) { return ""; } }
+
+/* ---------- Aufbau ---------- */
+function chip(name, value, label, icon, checked, disabled) {
+  return `<label class="chip"><input type="radio" name="${name}" value="${value}"${checked ? " checked" : ""}${disabled ? " disabled" : ""}><span>${icon || ""}${esc(label)}</span></label>`;
+}
+function bauen() {
+  $("#a1q").innerHTML = A1.map((q, i) => {
+    const s = S.a1[i];
+    return `<div class="q" id="q1-${i}"><div class="qt"><span class="l">${String.fromCharCode(97 + i)})</span><span>${esc(q.t)}</span></div>
+      <div class="row"><div class="grp" role="radiogroup" aria-label="Willenserklärung?"><span class="cap">Willenserklärung?</span>${chip("ja" + i, "ja", "Ja", "", s.ja === "ja")}${chip("ja" + i, "nein", "Nein", "", s.ja === "nein")}</div>
+      <div class="grp" role="radiogroup" aria-label="Auf welche Art?"><span class="cap">Art:</span>${ART.map(([v, l]) => chip("art" + i, v, l, ICON[v], s.art === v, s.ja === "nein")).join("")}</div></div>
+      <div class="fb" id="fb1-${i}"></div></div>`;
+  }).join("");
+  $("#a2q").innerHTML = A2.map((q, i) => `<div class="q" id="q2-${i}"><div class="qt"><span class="l">${String.fromCharCode(97 + i)})</span><span>${esc(q.t)}</span></div>
+      <div class="row"><div class="grp" role="radiogroup" aria-label="Art des Rechtsgeschäfts">${chip("rg" + i, "ein", "einseitig", "", S.a2[i] === "ein")}${chip("rg" + i, "zwei", "zweiseitig", "", S.a2[i] === "zwei")}</div></div>
+      <div class="fb" id="fb2-${i}"></div></div>`).join("");
+  $("#a3t").value = S.a3;
+  [1, 2, 3].forEach(n => { if (S.chk[n]) pruefen(n, true); });
+}
+
+document.addEventListener("change", e => {
+  const t = e.target; if (!t.name) return;
+  let m;
+  if ((m = t.name.match(/^ja(\d)$/))) {
+    const i = +m[1]; S.a1[i].ja = t.value;
+    const nein = t.value === "nein";
+    document.querySelectorAll(`input[name="art${i}"]`).forEach(x => { x.disabled = nein; if (nein) x.checked = false; });
+    if (nein) S.a1[i].art = "";
+    neu(1);
+  } else if ((m = t.name.match(/^art(\d)$/))) { S.a1[+m[1]].art = t.value; neu(1); }
+  else if ((m = t.name.match(/^rg(\d)$/))) { S.a2[+m[1]] = t.value; neu(2); }
+  sichern();
+});
+$("#a3t").addEventListener("input", e => { S.a3 = e.target.value; $("#err3").textContent = ""; sichern(); });
+function neu(n) { $("#err" + n).textContent = ""; }
+
+/* ---------- Prüfen ---------- */
+function ergebnis1(i) { const q = A1[i], s = S.a1[i]; return q.ja ? (s.ja === "ja" && s.art === q.art) : s.ja === "nein"; }
+function ergebnis2(i) { return S.a2[i] === A2[i].a; }
+function pruefen(n, still) {
+  if (n === 1) {
+    const offen = S.a1.filter(s => !s.ja || (s.ja === "ja" && !s.art)).length;
+    if (offen && !still) { $("#err1").textContent = `Beantworte zuerst alle Situationen (Ja/Nein und Art). Es fehlen noch ${offen}.`; return; }
+    let ok = 0;
+    A1.forEach((q, i) => {
+      const r = ergebnis1(i); if (r) ok++;
+      $("#q1-" + i).classList.toggle("ok", r); $("#q1-" + i).classList.toggle("no", !r);
+      const fb = $("#fb1-" + i); fb.className = "fb " + (r ? "good" : "bad");
+      const richtig = q.ja ? "Ja, " + ART.find(a => a[0] === q.art)[1] : "Nein";
+      fb.innerHTML = r ? `<b>Richtig.</b> ${esc(q.why)}` : `<b>Noch nicht.</b> Richtig ist: ${esc(richtig)}. ${esc(q.why)}`;
+    });
+    score(1, ok, A1.length);
+  } else if (n === 2) {
+    const offen = S.a2.filter(x => !x).length;
+    if (offen && !still) { $("#err2").textContent = `Entscheide zuerst alle Fälle. Es fehlen noch ${offen}.`; return; }
+    let ok = 0;
+    A2.forEach((q, i) => {
+      const r = ergebnis2(i); if (r) ok++;
+      $("#q2-" + i).classList.toggle("ok", r); $("#q2-" + i).classList.toggle("no", !r);
+      const fb = $("#fb2-" + i); fb.className = "fb " + (r ? "good" : "bad");
+      fb.innerHTML = r ? `<b>Richtig.</b> ${esc(q.why)}` : `<b>Noch nicht.</b> Richtig ist: ${q.a === "ein" ? "einseitig" : "zweiseitig"}. ${esc(q.why)}`;
+    });
+    score(2, ok, A2.length);
+  } else {
+    if (S.a3.trim().length < 20 && !still) { $("#err3").textContent = "Schreibe zuerst deine Begründung (mindestens einen ganzen Satz)."; return; }
+    $("#a3m").innerHTML = `<div class="muster"><b>Musterlösung</b><p style="margin:.3rem 0">${esc(MUSTER)}</p><b>Hast du an alles gedacht?</b><ul style="margin:.3rem 0 0;padding-left:1.2em">${STICH.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`;
+  }
+  S.chk[n] = true; sichern();
+}
+function score(n, ok, all) {
+  $("#sc" + n).innerHTML = `<span class="score">${ok} von ${all} richtig</span><span class="meter"><i style="width:${ok / all * 100}%"></i></span>`;
+}
+document.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click", () => pruefen(+b.dataset.check)));
+$("#reset").addEventListener("click", () => {
+  if (!confirmReset()) return;
+  S = leer(); sichern(); $("#a3m").innerHTML = ""; $("#sc1").innerHTML = ""; $("#sc2").innerHTML = ""; bauen(); toast("Übung neu gestartet");
+});
+let resetArm = 0;
+function confirmReset() { /* zweimal klicken statt Dialog */
+  const b = $("#reset");
+  if (Date.now() - resetArm < 4000) { b.textContent = "Übung neu starten"; return true; }
+  resetArm = Date.now(); b.textContent = "Wirklich alles löschen? Nochmal klicken"; setTimeout(() => { b.textContent = "Übung neu starten"; }, 4000); return false;
+}
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2200); }
+
+/* ---------- Name ---------- */
+$("#meName").value = sessionStorage.getItem("kickloop:we-name") || "";
+$("#meName").addEventListener("input", e => { try { sessionStorage.setItem("kickloop:we-name", e.target.value); } catch (x) {} });
+const nameJetzt = () => ich() || $("#meName").value.trim();
+
+/* ---------- PDF (MiniPdf wie in index.html, Pop-up-Export) ---------- */
+const PDF_W = {
+  r: [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,0,222,556,333,1000,556,556,333,1000,667,333,1000,0,611,0,0,222,222,333,333,350,556,1000,333,1000,500,333,944,0,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],
+  b: [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,0,278,556,500,1000,556,556,333,1000,667,333,1000,0,611,0,0,278,278,500,500,350,556,1000,333,1000,556,333,944,0,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]
+};
+const PDF_SPEC = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ", PDF_SPEC_C = [128,130,131,132,133,134,135,136,137,138,139,140,142,145,146,147,148,149,150,151,152,153,154,155,156,158,159];
+const PDF_SUB = { "ı": "i", "−": "-", "✓": "x", "★": "*", "→": "->", "↗": "", " ": " ", " ": " " };
+function pdfCodes(s) {
+  const out = [];
+  for (const ch of String(s)) {
+    if (PDF_SUB[ch] !== undefined) { for (const c of PDF_SUB[ch]) out.push(c.charCodeAt(0)); continue; }
+    const c = ch.codePointAt(0);
+    if ((c >= 32 && c < 127) || (c >= 160 && c < 256)) out.push(c);
+    else { const i = PDF_SPEC.indexOf(ch); out.push(i >= 0 ? PDF_SPEC_C[i] : 63); }
+  }
+  return out;
+}
+const pdfWidth = (s, size, bold) => pdfCodes(s).reduce((w, c) => w + (PDF_W[bold ? "b" : "r"][c - 32] || 0), 0) * size / 1000;
+function pdfWrap(s, w, size, bold) {
+  const lines = [];
+  for (const para of String(s).split("\n")) {
+    let cur = "";
+    for (const word of para.split(/ +/)) {
+      const t = cur ? cur + " " + word : word;
+      if (!cur || pdfWidth(t, size, bold) <= w) cur = t; else { lines.push(cur); cur = word; }
+    }
+    lines.push(cur);
+  }
+  return lines;
+}
+const pdfStr = s => pdfCodes(s).map(c => (c >= 32 && c < 127 && c !== 40 && c !== 41 && c !== 92) ? String.fromCharCode(c) : "\\" + c.toString(8).padStart(3, "0")).join("");
+class MiniPdf {
+  constructor() { this.pages = []; this.W = 595.28; this.H = 841.89; this.addPage(); }
+  addPage() { this.c = []; this.pages.push(this.c); }
+  col(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => (v / 255).toFixed(3)).join(" "); }
+  /* y = Grundlinie, von oben gemessen */
+  text(x, y, s, o = {}) {
+    const size = o.size || 10;
+    if (o.right) x -= pdfWidth(s, size, o.bold);
+    this.c.push(`BT ${this.col(o.color || "#2A2E31")} rg /${o.bold ? "F2" : "F1"} ${size} Tf 1 0 0 1 ${x.toFixed(2)} ${(this.H - y).toFixed(2)} Tm (${pdfStr(s)}) Tj ET`);
+  }
+  /* y = Oberkante, von oben gemessen */
+  rect(x, y, w, h, o = {}) {
+    let op = "";
+    if (o.fill) op += `${this.col(o.fill)} rg `;
+    if (o.stroke) op += `${this.col(o.stroke)} RG ${o.lw || 0.6} w `;
+    this.c.push(op + `${x.toFixed(2)} ${(this.H - y - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${o.fill && o.stroke ? "B" : o.fill ? "f" : "S"}`);
+  }
+  line(x1, y1, x2, y2, o = {}) { this.c.push(`${this.col(o.color || "#2A2E31")} RG ${o.lw || 0.6} w ${x1.toFixed(2)} ${(this.H - y1).toFixed(2)} m ${x2.toFixed(2)} ${(this.H - y2).toFixed(2)} l S`); }
+  blob(title) {
+    const objs = [], n = this.pages.length;
+    objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objs[2] = `<< /Type /Pages /Count ${n} /Kids [${this.pages.map((_, i) => `${5 + 2 * i} 0 R`).join(" ")}] >>`;
+    objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+    objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+    this.pages.forEach((c, i) => {
+      const stream = c.join("\n");
+      objs[5 + 2 * i] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + 2 * i} 0 R >>`;
+      objs[6 + 2 * i] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+    });
+    const info = objs.length;
+    objs[info] = `<< /Title (${pdfStr(title)}) /Producer (Kickloop Arbeitsbereich) >>`;
+    let out = "%PDF-1.4\n";
+    const offs = [];
+    for (let i = 1; i < objs.length; i++) { offs[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+    const xref = out.length;
+    out += `xref\n0 ${objs.length}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("");
+    out += `trailer\n<< /Size ${objs.length} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+    return new Blob([out], { type: "application/pdf" });
+  }
+}
+
+function dateiName(n) {
+  return String(n || "").trim().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "_").replace(/[^A-Za-z0-9_-]/g, "");
+}
+$("#dl").addEventListener("click", () => {
+  const name = nameJetzt();
+  const heute = new Date().toLocaleDateString("de-DE");
+  const artTxt = v => (ART.find(a => a[0] === v) || ["", "–"])[1];
+  const P = new MiniPdf(), L = 50, R = P.W - 50, WD = R - L, BOT = P.H - 60;
+  const INK = "#383E42", MUT = "#6B7074", OR = "#E8A33D", OK = "#2E7D4F", BAD = "#B3412F";
+  let y = 0, page = 1;
+  function kopf() {
+    P.rect(0, 0, P.W, 7, { fill: OR });
+    P.text(L, 40, "Kickloop", { size: 18, bold: true, color: INK });
+    P.text(R, 40, "Lernfeld 3 · Der Kaufvertrag", { size: 9, right: true, color: MUT });
+    P.line(L, 50, R, 50, { color: "#E7E3DC" });
+    y = 72;
+  }
+  function fuss() {
+    P.line(L, P.H - 42, R, P.H - 42, { color: "#E7E3DC" });
+    P.text(L, P.H - 30, "Kickloop · Online-Übung Willenserklärungen" + (name ? " · " + name : ""), { size: 8, color: MUT });
+    P.text(R, P.H - 30, "Seite " + page, { size: 8, right: true, color: MUT });
+  }
+  function platz(h) { if (y + h > BOT) { fuss(); P.addPage(); page++; kopf(); } }
+  function absatz(t, o = {}) {
+    const size = o.size || 10.5, lh = size * 1.35;
+    for (const ln of pdfWrap(t, o.w || WD, size, o.bold)) { platz(lh); y += lh; P.text(o.x || L, y - 3, ln, { size, bold: o.bold, color: o.color || INK }); }
+  }
+  function tabelle(cols, head, rows) {
+    const xs = [L]; cols.forEach(w => xs.push(xs[xs.length - 1] + w));
+    const zeile = (cells, kopfzeile) => {
+      const lines = cells.map((c, k) => pdfWrap(c.t ?? c, cols[k] - 10, 9.5, kopfzeile));
+      const h = Math.max(...lines.map(l => l.length)) * 12.5 + 9;
+      platz(h);
+      if (kopfzeile) P.rect(L, y, WD, h, { fill: "#F3D9A4" });
+      lines.forEach((ls, k) => ls.forEach((ln, m) => P.text(xs[k] + 5, y + 14 + m * 12.5, ln, { size: 9.5, bold: kopfzeile || !!cells[k].b, color: cells[k].c || INK })));
+      P.rect(L, y, WD, h, { stroke: INK, lw: 0.6 });
+      xs.slice(1, -1).forEach(x => P.line(x, y, x, y + h, { color: INK }));
+      y += h;
+    };
+    zeile(head, true); rows.forEach(r => zeile(r, false));
+  }
+  const erg = r => r ? { t: "richtig", c: OK, b: true } : { t: "falsch", c: BAD, b: true };
+  kopf();
+  P.text(L, y + 14, "Übung: Willenserklärungen", { size: 18, bold: true, color: INK }); y += 26;
+  P.text(L, y + 8, "Online-Übung zu Arbeitsblatt 1 und 1.1", { size: 9.5, color: MUT }); y += 26;
+  P.text(L, y, "Name:", { size: 10.5, bold: true }); P.text(L + 38, y, name || "______________________________", { size: 10.5 });
+  P.text(R - 120, y, "Datum:", { size: 10.5, bold: true }); P.text(R - 76, y, heute, { size: 10.5 }); y += 22;
+
+  absatz("Aufgabe 1: Willenserklärung – ja oder nein?", { size: 12.5, bold: true, color: OR }); y += 6;
+  tabelle([255, 50, 110, 80], ["Situation", "WE?", "Art", "Ergebnis"], A1.map((q, i) => [
+    String.fromCharCode(97 + i) + ") " + q.t,
+    S.a1[i].ja === "ja" ? "Ja" : S.a1[i].ja === "nein" ? "Nein" : "–",
+    S.a1[i].ja === "ja" ? artTxt(S.a1[i].art) : "–",
+    S.chk[1] ? erg(ergebnis1(i)) : "nicht geprüft"]));
+  y += 6; if (S.chk[1]) absatz(`${A1.filter((_, i) => ergebnis1(i)).length} von ${A1.length} richtig`, { bold: true }); y += 14;
+
+  absatz("Aufgabe 2: Einseitig oder zweiseitig?", { size: 12.5, bold: true, color: OR }); y += 6;
+  tabelle([315, 100, 80], ["Fall", "Meine Antwort", "Ergebnis"], A2.map((q, i) => [
+    String.fromCharCode(97 + i) + ") " + q.t,
+    S.a2[i] === "ein" ? "einseitig" : S.a2[i] === "zwei" ? "zweiseitig" : "–",
+    S.chk[2] ? erg(ergebnis2(i)) : "nicht geprüft"]));
+  y += 6; if (S.chk[2]) absatz(`${A2.filter((_, i) => ergebnis2(i)).length} von ${A2.length} richtig`, { bold: true }); y += 14;
+
+  absatz("Aufgabe 3: Das Testament von Herrn Adam", { size: 12.5, bold: true, color: OR }); y += 4;
+  absatz("Herr Adam hat ein Testament errichtet und keiner Person etwas davon gesagt. Begründe, ob hier ein gültiges Rechtsgeschäft vorliegt.", { color: MUT });
+  y += 6;
+  absatz("Meine Begründung:", { bold: true });
+  absatz(S.a3.trim() || "(keine Antwort)");
+  fuss();
+  const fn = `Uebung_Willenserklaerungen${name ? "_" + dateiName(name) : ""}.pdf`;
+  const blob = P.blob("Übung: Willenserklärungen" + (name ? " - " + name : ""));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast("Gespeichert: " + fn);
+});
+
+bauen();
+</script>
+</body></html>
